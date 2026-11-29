@@ -8,308 +8,249 @@
 <meta name="robots" content="index, follow">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon-2.png">
-  
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg: #08090b; --paper: #efeeeb; --ink: #08090b;
-  --text: #fff; --muted: rgba(255,255,255,.62); --line: rgba(255,255,255,.18);
-  --accent: #f08fc8;      /* pink */
-  --accent-2: #b9a4ff;    /* lavender */
-  --grad: linear-gradient(120deg, var(--accent), var(--accent-2));
-  --display: 'Archivo', 'Arial Black', sans-serif;
-  --body: 'Inter', system-ui, sans-serif;
-  --pad: clamp(20px, 3.2vw, 48px);
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-/* page-by-page scrolling: JS handles desktop (wheel / keys), native mandatory snap handles touch */
-html { background: var(--bg); }
-@media (pointer: coarse) {
-  html { scroll-snap-type: y mandatory; }
-  .slide { scroll-snap-stop: always; }
-}
-@media (pointer: fine) { html { scrollbar-width: none; } html::-webkit-scrollbar { display: none; } }
+:root{--bg:#08090b;--text:#fff;--muted:rgba(255,255,255,.62);--line:rgba(255,255,255,.18);--accent:#f08fc8;--accent-2:#b9a4ff;--grad:linear-gradient(120deg,var(--accent),var(--accent-2));--display:'Archivo','Arial Black',sans-serif;--body:'Inter',system-ui,sans-serif;--pad:clamp(20px,3.2vw,48px)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+@media(pointer:coarse){html{scroll-snap-type:y mandatory}.slide{scroll-snap-stop:always}}
+@media(pointer:fine){html{scrollbar-width:none}html::-webkit-scrollbar{display:none}}
+.slide{--o:0;--a:0}
+.hero-media{transform:scale(calc(1 + var(--a)*.14));filter:brightness(calc(1 - var(--a)*.55));will-change:transform,filter}
+.hero-in{transform:translateY(calc(var(--o)*-16vh));opacity:calc(1 - var(--a)*.9)}
+.premiere .tag,.premiere .mega{transform:translateY(calc(var(--o)*-14vh));opacity:calc(1 - var(--a)*.9)}
+.premiere .year{transform:translateY(calc(var(--o)*-28vh));opacity:calc(1 - var(--a)*.9)}
+.panel h2{transform:translateY(calc(var(--o)*-14vh))}
+.panel-bg{filter:brightness(calc(1 - var(--a)*.5))}
+body{font-family:var(--body);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:4px}
+.slide{min-height:100vh;min-height:100svh;position:relative;scroll-snap-align:start;overflow:hidden}
 
-/* cinematic depth: JS sets --o (slide offset from the viewport, -1..1) and --a (its absolute value) */
-.slide { --o: 0; --a: 0; }
-.hero-media { transform: scale(calc(1 + var(--a) * .14)); filter: brightness(calc(1 - var(--a) * .55)); will-change: transform, filter; }
-.hero-in { transform: translateY(calc(var(--o) * -16vh)); opacity: calc(1 - var(--a) * .9); }
-.premiere .tag, .premiere .mega { transform: translateY(calc(var(--o) * -14vh)); opacity: calc(1 - var(--a) * .9); }
-.premiere .year { transform: translateY(calc(var(--o) * -28vh)); opacity: calc(1 - var(--a) * .9); }
-.panel h2 { transform: translateY(calc(var(--o) * -14vh)); }
-.panel-bg { filter: brightness(calc(1 - var(--a) * .5)); }
-body { font-family: var(--body); background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px; }
-.slide { min-height: 100vh; min-height: 100svh; position: relative; scroll-snap-align: start; overflow: hidden; }
+/* HEADER */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(22px + env(safe-area-inset-top,0px)) var(--pad) 22px;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);pointer-events:none}
+.site-header>*{pointer-events:auto}
+.brand{grid-column:2;display:flex;align-items:center;gap:12px}
+.brand b{font-family:var(--display);font-stretch:125%;font-weight:700;font-size:.95rem;letter-spacing:.32em;text-transform:uppercase}
+.menu-btn{grid-column:3;justify-self:end;position:relative;width:44px;height:44px;overflow:hidden}
+.burger,.close{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.burger i{display:block;width:28px;height:2px;background:#fff;margin:3px 0;transition:transform .55s cubic-bezier(.77,0,.18,1),opacity .35s,filter .4s}
+.burger i:nth-child(2){transition-delay:.05s}.burger i:nth-child(3){transition-delay:.1s}
+.burger{align-items:flex-end;padding-right:8px}.burger i:nth-child(2){width:18px}.burger i:nth-child(3){width:23px}
+.close{font-size:2.3rem;line-height:1;font-weight:300;transform:translateX(70px) skewX(-25deg);opacity:0;filter:blur(4px);transition:transform .6s cubic-bezier(.16,1,.3,1) .15s,opacity .4s .15s,filter .5s .15s;pointer-events:none}
+body.menu-open .burger i{transform:translateX(-90px) skewX(-30deg) scaleX(1.6);opacity:0;filter:blur(5px)}
+body.menu-open .close{transform:none;opacity:1;filter:none;pointer-events:auto}
 
-/* ---------- HEADER ---------- */
-.site-header {
-  position: fixed; inset: 0 0 auto 0; z-index: 60;
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-  padding: calc(22px + env(safe-area-inset-top, 0px)) var(--pad) 22px;
-  background: linear-gradient(180deg, rgba(0,0,0,.55), transparent); pointer-events: none;
-}
-.site-header > * { pointer-events: auto; }
-.brand { grid-column: 2; display: flex; align-items: center; gap: 12px; }
-.brand img { height: 34px; width: auto; }
-.brand img[hidden] { display: none; }
-.brand b { font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: .95rem; letter-spacing: .32em; text-transform: uppercase; }
+/* SIDE MENU */
+.scrim{position:fixed;inset:0;z-index:54;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.menu{position:fixed;top:0;right:0;bottom:0;z-index:55;width:min(520px,100%);display:flex;flex-direction:column;overflow-y:auto;background:radial-gradient(70% 45% at 85% 100%,rgba(240,143,200,.14),transparent 70%),radial-gradient(60% 40% at 0% 0%,rgba(185,164,255,.12),transparent 70%),#050507;clip-path:polygon(44px 0,100% 0,100% 100%,0 100%,0 44px);transform:translateX(100%);transition:transform .6s cubic-bezier(.77,0,.18,1)}
+body.menu-open .menu{transform:none}
+body.menu-open .scrim{opacity:1;visibility:visible}
+.menu-list{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;padding:104px 56px 20px}
+.menu-list a{display:flex;align-items:center;padding:6px 0;font-family:var(--display);font-stretch:118%;font-weight:700;font-size:clamp(1.4rem,2.5vw,2rem);line-height:1.15;letter-spacing:-.01em;text-transform:uppercase;color:rgba(255,255,255,.36);transition:color .25s}
+.menu-list a::before{content:"";width:0;height:2px;background:var(--grad);transition:width .35s cubic-bezier(.16,1,.3,1),margin .35s}
+.menu-list a:hover,.menu-list a.on{color:#fff}
+.menu-list a:hover::before,.menu-list a.on::before{width:34px;margin-right:16px}
+.emblem{display:block;height:clamp(76px,13vh,104px);width:auto;margin-top:34px;align-self:center}
+.emblem[hidden]{display:none}
+.menu-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 56px 30px;border-top:1px solid var(--line)}
+.lang,.msoc{display:flex;gap:4px}
+.lang button{padding:8px 10px;font-family:var(--display);font-weight:600;font-size:.85rem;letter-spacing:.1em;color:rgba(255,255,255,.4);transition:color .2s}
+.lang button:hover{color:#fff}
+.lang button[aria-pressed="true"]{color:#fff;box-shadow:inset 0 -2px var(--accent)}
+.msoc a{display:grid;place-items:center;padding:9px;color:rgba(255,255,255,.5);transition:color .2s}
+.msoc a:hover{color:var(--accent-2)}
+.msoc svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5}
 
-/* burger flies away left like a hypercar, X arrives from the right (and back) */
-.menu-btn { grid-column: 3; justify-self: end; position: relative; width: 44px; height: 44px; overflow: hidden; }
-.burger, .close { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-.burger i { display: block; width: 28px; height: 2px; background: #fff; margin: 3px 0; transition: transform .55s cubic-bezier(.77,0,.18,1), opacity .35s, filter .4s; }
-.burger i:nth-child(2) { transition-delay: .05s; } .burger i:nth-child(3) { transition-delay: .1s; }
-.burger { align-items: flex-end; padding-right: 8px; } .burger i:nth-child(2) { width: 18px; } .burger i:nth-child(3) { width: 23px; }
-.close { font-size: 2.3rem; line-height: 1; font-weight: 300; transform: translateX(70px) skewX(-25deg); opacity: 0; filter: blur(4px);
-  transition: transform .6s cubic-bezier(.16,1,.3,1) .15s, opacity .4s .15s, filter .5s .15s; pointer-events: none; }
-body.menu-open .burger i { transform: translateX(-90px) skewX(-30deg) scaleX(1.6); opacity: 0; filter: blur(5px); }
-body.menu-open .close { transform: none; opacity: 1; filter: none; pointer-events: auto; }
+/* CUT-CORNER BUTTON */
+.cut{--c:12px;position:relative;display:inline-flex;align-items:center;gap:14px;padding:15px 28px;font-size:.88rem;letter-spacing:.04em;color:#fff;isolation:isolate}
+.cut::before,.cut::after{content:"";position:absolute;z-index:-1;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c));transition:background .3s}
+.cut::before{inset:0;background:linear-gradient(120deg,rgba(240,143,200,.7),rgba(185,164,255,.7))}
+.cut::after{inset:1px;background:rgba(8,9,11,.86)}
+.cut:hover::after{background:var(--grad)}
+.cut svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5}
 
-/* ---------- SIDE MENU ---------- */
-.scrim { position: fixed; inset: 0; z-index: 54; background: rgba(0,0,0,.55); opacity: 0; visibility: hidden; transition: opacity .4s, visibility .4s; }
-.menu { position: fixed; top: 0; right: 0; bottom: 0; z-index: 55; width: min(520px, 100%); display: flex; flex-direction: column; overflow-y: auto;
-  background: radial-gradient(70% 45% at 85% 100%, rgba(240,143,200,.14), transparent 70%), radial-gradient(60% 40% at 0% 0%, rgba(185,164,255,.12), transparent 70%), #050507;
-  clip-path: polygon(44px 0, 100% 0, 100% 100%, 0 100%, 0 44px); transform: translateX(100%); transition: transform .6s cubic-bezier(.77,0,.18,1); }
-body.menu-open .menu { transform: none; }
-body.menu-open .scrim { opacity: 1; visibility: visible; }
-.menu-list { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px; padding: 104px 56px 20px; }
-.menu-list a { display: flex; align-items: center; padding: 6px 0; font-family: var(--display); font-stretch: 118%; font-weight: 700; font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.15; letter-spacing: -.01em; text-transform: uppercase; color: rgba(255,255,255,.36); transition: color .25s; }
-.menu-list a::before { content: ""; width: 0; height: 2px; background: var(--grad); transition: width .35s cubic-bezier(.16,1,.3,1), margin .35s; }
-.menu-list a:hover, .menu-list a.on { color: #fff; }
-.menu-list a:hover::before, .menu-list a.on::before { width: 34px; margin-right: 16px; }
-.emblem { display: block; height: clamp(76px, 13vh, 104px); width: auto; margin-top: 34px; align-self: center; }
-.emblem[hidden] { display: none; }
-.menu-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 56px 30px; border-top: 1px solid var(--line); }
-.lang, .msoc { display: flex; gap: 4px; }
-.lang button { padding: 8px 10px; font-family: var(--display); font-weight: 600; font-size: .85rem; letter-spacing: .1em; color: rgba(255,255,255,.4); transition: color .2s; }
-.lang button:hover { color: #fff; }
-.lang button[aria-pressed="true"] { color: #fff; box-shadow: inset 0 -2px var(--accent); }
-.msoc a { display: grid; place-items: center; padding: 9px; color: rgba(255,255,255,.5); transition: color .2s; }
-.msoc a:hover { color: var(--accent-2); }
-.msoc svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+/* TYPE */
+.mega{font-family:var(--display);font-stretch:118%;font-weight:700;text-transform:uppercase;line-height:.92;letter-spacing:-.02em;font-size:clamp(2.6rem,9vw,9rem)}
+.mega span{display:block}
+.mega .i1{padding-left:9vw}.mega .i2{padding-left:18vw}
+.tag{font-family:var(--display);font-stretch:112%;font-weight:500;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
-/* ---------- CUT-CORNER BUTTON ---------- */
-.cut { --c: 12px; position: relative; display: inline-flex; align-items: center; gap: 14px; padding: 15px 28px; font-size: .88rem; letter-spacing: .04em; color: #fff; isolation: isolate; }
-.cut::before, .cut::after { content: ""; position: absolute; z-index: -1; clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); transition: background .3s; }
-.cut::before { inset: 0; background: linear-gradient(120deg, rgba(240,143,200,.7), rgba(185,164,255,.7)); }
-.cut::after { inset: 1px; background: rgba(8,9,11,.86); }
-.cut:hover::after { background: var(--grad); }
-.cut svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+/* 1 HERO */
+.hero{display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) clamp(40px,7vh,72px)}
+.hero-media{position:absolute;inset:0;z-index:0;background:radial-gradient(60% 45% at 62% 60%,rgba(240,143,200,.2),transparent 70%),radial-gradient(50% 40% at 28% 38%,rgba(185,164,255,.16),transparent 70%),radial-gradient(90% 70% at 50% 40%,#1b1e26 0%,#08090b 78%)}
+.hero-media img{width:100%;height:100%;object-fit:cover}
+.hero-media::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(180deg,transparent,rgba(8,9,11,.8));pointer-events:none}
+.hero-in{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.hero .mega{font-size:clamp(1.5rem,3.4vw,3.4rem);line-height:1}
+.hero .mega .i1{padding-left:2.2em}
+.scroll-hint{position:absolute;z-index:2;left:50%;bottom:14px;transform:translateX(-50%)}
+.scroll-hint i{display:block;width:1px;height:30px;background:linear-gradient(#fff,transparent);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-/* ---------- TYPE ---------- */
-.mega { font-family: var(--display); font-stretch: 118%; font-weight: 700; text-transform: uppercase; line-height: .92; letter-spacing: -.02em; font-size: clamp(2.6rem, 9vw, 9rem); }
-.mega span { display: block; }
-.mega .i1 { padding-left: 9vw; } .mega .i2 { padding-left: 18vw; }
-.tag { font-family: var(--display); font-stretch: 112%; font-weight: 500; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+/* 2 PAST / PRESENT / FUTURE panels */
+.story{display:flex;background:var(--bg)}
+.panel{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(40px,9vh,90px);border-left:1px solid var(--line);cursor:pointer;overflow:hidden;transition:flex .8s cubic-bezier(.77,0,.18,1)}
+.panel:first-child{border-left:0}
+.panel.on{flex:3.4}
+.panel-bg{position:absolute;inset:0;z-index:0;opacity:.5;transition:opacity .8s,transform 1.2s;transform:scale(1.06)}
+.panel:nth-child(1) .panel-bg{background:radial-gradient(80% 60% at 30% 70%,rgba(185,164,255,.5),transparent),#0c0d10}
+.panel:nth-child(2) .panel-bg{background:radial-gradient(80% 60% at 50% 70%,rgba(214,154,226,.5),transparent),#0c0d10}
+.panel:nth-child(3) .panel-bg{background:radial-gradient(80% 60% at 70% 70%,rgba(240,143,200,.55),transparent),#0c0d10}
+.panel.on .panel-bg{opacity:1;transform:none}
+.panel::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,9,11,.5),transparent 40%,rgba(8,9,11,.75));pointer-events:none}
+.panel>*{position:relative;z-index:2}
+.panel h2{font-family:var(--display);font-stretch:118%;font-weight:700;text-transform:uppercase;letter-spacing:-.02em;line-height:.95;font-size:clamp(1.3rem,3.2vw,3.6rem);color:rgba(255,255,255,.55);transition:color .5s;white-space:nowrap}
+.panel.on h2{color:#fff}
+.panel p{max-width:24ch;margin-top:22px;font-family:var(--display);font-weight:300;font-size:clamp(1.1rem,1.9vw,1.7rem);line-height:1.25;opacity:0;transform:translateY(14px);max-height:0;transition:opacity .5s,transform .6s,max-height .6s}
+.panel.on p{opacity:1;transform:none;max-height:10em;transition-delay:.35s}
+.panel .more{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:.85rem;letter-spacing:.04em;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .6s}
+.panel.on .more{opacity:1;transform:none;transition-delay:.45s}
+.more svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5}
 
-/* ---------- 1 HERO ---------- */
-.hero { display: flex; flex-direction: column; justify-content: flex-end; padding: 120px var(--pad) clamp(40px, 7vh, 72px); }
-.hero-media { position: absolute; inset: 0; z-index: 0; background:
-  radial-gradient(60% 45% at 62% 60%, rgba(240,143,200,.2), transparent 70%),
-  radial-gradient(50% 40% at 28% 38%, rgba(185,164,255,.16), transparent 70%),
-  radial-gradient(90% 70% at 50% 40%, #1b1e26 0%, #08090b 78%); }
-.hero-media img, .hero-media video { width: 100%; height: 100%; object-fit: cover; }
-.hero-media::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(180deg, transparent, rgba(8,9,11,.8)); pointer-events: none; }
-.hero-in { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
-.hero .mega { font-size: clamp(1.5rem, 3.4vw, 3.4rem); line-height: 1; }
-.hero .mega .i1 { padding-left: 2.2em; }
-.scroll-hint { position: absolute; z-index: 2; left: 50%; bottom: 14px; transform: translateX(-50%); }
-.scroll-hint i { display: block; width: 1px; height: 30px; background: linear-gradient(#fff, transparent); animation: drip 2.2s ease-in-out infinite; }
-@keyframes drip { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+/* 3 WORLD PREMIERE */
+.premiere{display:flex;flex-direction:column;justify-content:center;padding:120px var(--pad) 80px;background:radial-gradient(60% 50% at 72% 72%,rgba(240,143,200,.14),transparent 70%),radial-gradient(50% 40% at 15% 25%,rgba(185,164,255,.12),transparent 70%),#050507}
+.premiere .mega{font-size:clamp(3rem,10.5vw,11rem)}
+.premiere .tag{max-width:none;margin-bottom:3vh}
+.year{display:inline-block;align-self:flex-start;font-family:var(--display);font-stretch:125%;font-weight:800;line-height:.8;letter-spacing:-.03em;font-size:clamp(5rem,21vw,22rem);padding-right:.08em;margin:3vh 0 0 18vw;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(240,143,200,.25))}
 
-/* ---------- 2 PAST / PRESENT / FUTURE ---------- */
-.story { display: flex; background: var(--bg); }
-.panel { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--pad) clamp(40px, 9vh, 90px); border-left: 1px solid var(--line); cursor: pointer; overflow: hidden; transition: flex .8s cubic-bezier(.77,0,.18,1); }
-.panel:first-child { border-left: 0; }
-.panel.on { flex: 3.4; }
-.panel.on { flex: 3.4; }
-.panel-bg { position: absolute; inset: 0; z-index: 0; opacity: .5; transition: opacity .8s, transform 1.2s; transform: scale(1.06); }
-.panel-bg { position: absolute; inset: 0; z-index: 0; opacity: .5; transition: opacity .8s, transform 1.2s; transform: scale(1.06); }
-.panel:nth-child(1) .panel-bg { background: radial-gradient(80% 60% at 30% 70%, rgba(185,164,255,.5), transparent), #0c0d10; }
-.panel:nth-child(2) .panel-bg { background: radial-gradient(80% 60% at 50% 70%, rgba(214,154,226,.5), transparent), #0c0d10; }
-.panel:nth-child(3) .panel-bg { background: radial-gradient(80% 60% at 70% 70%, rgba(240,143,200,.55), transparent), #0c0d10; }
-.panel.on .panel-bg { opacity: 1; transform: none; }
-.panel::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(8,9,11,.5), transparent 40%, rgba(8,9,11,.75)); pointer-events: none; }
-.panel > * { position: relative; z-index: 2; }
-.panel h2 { font-family: var(--display); font-stretch: 118%; font-weight: 700; text-transform: uppercase; letter-spacing: -.02em; line-height: .95; font-size: clamp(1.3rem, 3.2vw, 3.6rem); color: rgba(255,255,255,.55); transition: color .5s; white-space: nowrap; }
-.panel.on h2 { color: #fff; }
-.panel p { max-width: 24ch; margin-top: 22px; font-family: var(--display); font-weight: 300; font-size: clamp(1.1rem, 1.9vw, 1.7rem); line-height: 1.25; opacity: 0; transform: translateY(14px); max-height: 0; transition: opacity .5s, transform .6s, max-height .6s; }
-.panel.on p { opacity: 1; transform: none; max-height: 10em; transition-delay: .35s; }
-.panel .more { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; font-size: .85rem; letter-spacing: .04em; opacity: 0; transform: translateY(14px); transition: opacity .5s, transform .6s; }
-.panel.on .more { opacity: 1; transform: none; transition-delay: .45s; }
-.more svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+/* TAB PAGES */
+.page{position:fixed;inset:0;z-index:50;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;padding:140px var(--pad) 80px;background:radial-gradient(60% 50% at 82% 78%,rgba(240,143,200,.16),transparent 70%),radial-gradient(55% 45% at 12% 18%,rgba(185,164,255,.14),transparent 70%),var(--bg);transform:translateX(100%);visibility:hidden;transition:transform .7s cubic-bezier(.77,0,.18,1),visibility 0s .7s}
+.page.open{transform:none;visibility:visible;transition:transform .7s cubic-bezier(.77,0,.18,1),visibility 0s}
+.page .mega{font-size:clamp(3rem,10vw,10rem)}
+.page .lead{max-width:38ch;margin:40px 0 34px 9vw;font-family:var(--display);font-weight:300;font-size:clamp(1.1rem,1.8vw,1.5rem);line-height:1.35;color:var(--muted)}
+.page .cut{align-self:flex-start;margin-left:9vw}
+html.page-open{overflow:hidden}
 
-/* ---------- 3 WORLD PREMIERE ---------- */
-.premiere { display: flex; flex-direction: column; justify-content: center; padding: 120px var(--pad) 80px;
-  background: radial-gradient(60% 50% at 72% 72%, rgba(240,143,200,.14), transparent 70%), radial-gradient(50% 40% at 15% 25%, rgba(185,164,255,.12), transparent 70%), #050507; }
-.premiere .mega { font-size: clamp(3rem, 10.5vw, 11rem); }
-.year { font-family: var(--display); font-stretch: 125%; font-weight: 800; line-height: .8; letter-spacing: -.03em; font-size: clamp(5.5rem, 26vw, 26rem); margin: 3vh 0 0 18vw;
-  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 40px rgba(240,143,200,.25)); }
-.premiere .tag { position: absolute; left: var(--pad); top: 110px; max-width: 22ch; line-height: 1.5; }
+/* HERITAGE STORY: one long scroll */
+.page.story-page{display:block;padding:88px 0 0}
+.sprog{position:fixed;top:0;left:0;right:0;z-index:6;height:3px;pointer-events:none}
+.sprog i{display:block;height:100%;width:0;background:var(--grad)}
+body.story-open .site-header{background:linear-gradient(180deg,rgba(8,9,11,.96),rgba(8,9,11,.78));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.snav{position:sticky;top:0;z-index:5;display:flex;gap:clamp(18px,3vw,44px);padding:14px var(--pad);background:rgba(8,9,11,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.snav button{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-stretch:112%;font-weight:600;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.4);transition:color .25s}
+.snav button:hover,.snav button.on{color:#fff}
+.snav button.on::before{content:"";width:6px;height:6px;background:var(--grad);transform:rotate(45deg)}
+.chap{position:relative;padding:0 var(--pad) clamp(60px,12vh,140px)}
+.chead{padding:clamp(70px,14vh,150px) 0 clamp(10px,3vh,30px)}
+.chead .mega{font-size:clamp(3.5rem,13vw,13rem);margin-top:18px}
+.entry{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"t i" "m p";gap:clamp(20px,3.5vh,40px) clamp(24px,5vw,80px);padding:clamp(48px,9vh,110px) 0;border-top:1px solid var(--line);opacity:0;transform:translateY(46px);transition:opacity 1s,transform 1.1s cubic-bezier(.16,1,.3,1)}
+.entry.in{opacity:1;transform:none}
+article.entry:nth-of-type(even){grid-template-areas:"i t" "p m"}
+article.entry:nth-of-type(even) .idx{justify-self:start}
+.entry h3{grid-area:t;font-family:var(--display);font-stretch:118%;font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:-.02em;font-size:clamp(1.9rem,4.6vw,5rem)}
+.entry h3 span{display:block}
+.entry h3 .i1{padding-left:6vw}
+.idx{grid-area:i;justify-self:end;font-family:var(--display);font-stretch:125%;font-weight:800;line-height:.8;letter-spacing:-.03em;font-size:clamp(4rem,12vw,12rem);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(240,143,200,.22))}
+.media{grid-area:m;--c:22px;width:100%;aspect-ratio:16/10;display:grid;place-items:center;background:radial-gradient(80% 70% at 50% 85%,rgba(240,143,200,.35),transparent),radial-gradient(60% 50% at 15% 15%,rgba(185,164,255,.28),transparent),linear-gradient(160deg,#1c1e27,#0b0c10);clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)))}
+.media em{font-style:normal;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.3);border:1px dashed rgba(255,255,255,.22);padding:18px 28px}
+.media.has-img{background:none;clip-path:none;position:relative;isolation:isolate;overflow:visible}
+.media.has-img::before{content:"";position:absolute;inset:-22% -12%;z-index:-1;background:var(--img) center/cover no-repeat;filter:blur(70px) saturate(1.5);opacity:.6}
+.media.has-img::after{content:"";position:absolute;inset:0;background:var(--img) center/cover no-repeat;-webkit-mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent),linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent),linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);mask-composite:intersect}
+.txt{grid-area:p;align-self:center;max-width:50ch}
+.txt p{font-family:var(--display);font-weight:300;font-size:clamp(1.05rem,1.55vw,1.6rem);line-height:1.5;color:rgba(255,255,255,.8)}
+.txt blockquote{margin-top:22px;padding-left:18px;border-left:2px solid var(--accent);border-image:var(--grad) 1;font-family:var(--display);font-weight:500;font-size:clamp(1.2rem,1.9vw,1.9rem);line-height:1.35;color:#fff}
 
-/* ---------- TAB PAGES (opened from the menu) ---------- */
-.page { position: fixed; inset: 0; z-index: 50; overflow-y: auto; display: flex; flex-direction: column; justify-content: center; padding: 140px var(--pad) 80px;
-  background: radial-gradient(60% 50% at 82% 78%, rgba(240,143,200,.16), transparent 70%), radial-gradient(55% 45% at 12% 18%, rgba(185,164,255,.14), transparent 70%), var(--bg);
-  transform: translateX(100%); visibility: hidden; transition: transform .7s cubic-bezier(.77,0,.18,1), visibility 0s .7s; }
-.page.open { transform: none; visibility: visible; transition: transform .7s cubic-bezier(.77,0,.18,1), visibility 0s; }
-.page .mega { font-size: clamp(3rem, 10vw, 10rem); }
-.page .lead { max-width: 38ch; margin: 40px 0 34px 9vw; font-family: var(--display); font-weight: 300; font-size: clamp(1.1rem, 1.8vw, 1.5rem); line-height: 1.35; color: var(--muted); }
-.page .cut { align-self: flex-start; margin-left: 9vw; }
-html.page-open { overflow: hidden; }
-@media (max-width: 768px) { .page .lead, .page .cut { margin-left: 6vw; } }
+/* HYPERCARS (slow, smooth) */
+.page.hyper{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,80px);align-content:center;align-items:center}
+.hyper-main{min-width:0}
+.hyper .mega{font-size:clamp(2rem,4.6vw,5rem);margin:10px 0 34px}
+.hyper .lead{margin:30px 0 26px}
+.hyper .cut{margin-left:0}
+.rail{list-style:none;border-left:1px solid var(--line)}
+.rail button{display:flex;justify-content:space-between;gap:24px;width:70px;padding:26px 0 12px 22px;border-bottom:1px solid var(--line);font-family:var(--display);font-size:.95rem;color:var(--muted);text-align:left;transition:width 1.3s cubic-bezier(.65,0,.35,1),color .9s,border-color .9s}
+.rail span{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:0;transition:opacity 1s .25s}
+.rail .on{width:230px;color:#fff;border-color:var(--accent)}
+.rail .on span{opacity:1}
+.fleet{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,28px)}
+.car{--c:22px;position:relative;aspect-ratio:3/4;max-height:50vh;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:24px 24px 22px;overflow:hidden;cursor:pointer;background:radial-gradient(90% 60% at 50% 78%,rgba(240,143,200,.38),transparent),radial-gradient(70% 50% at 20% 18%,rgba(185,164,255,.28),transparent),linear-gradient(160deg,#1c1e27,#0b0c10);clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)));filter:brightness(.55);transition:filter 1.4s cubic-bezier(.4,0,.2,1),transform 1.5s cubic-bezier(.22,1,.36,1)}
+.car.on{filter:none;transform:translateY(-8px)}
+.car img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 2.2s cubic-bezier(.22,1,.36,1)}
+.car.on img{transform:scale(1.06)}
+.car>:not(img){position:relative}
+.car b{font-family:var(--display);font-stretch:118%;font-weight:700;font-size:clamp(1.1rem,1.8vw,1.7rem);text-transform:uppercase}
+.mstat{font-size:.85rem;color:var(--muted)}
+.mstat::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--grad);margin-right:10px}
+.car u{display:block;height:1px;width:35%;margin-top:10px;background:#fff;transition:width 1.5s cubic-bezier(.65,0,.35,1),height .9s,background .9s}
+.car.on u{width:100%;height:2px;background:var(--grad)}
 
-/* ---------- HERITAGE chapters: timeline (Pagani) + big type (Koenigsegg) ---------- */
-.page.chapter { display: block; padding: 0; }
-.ch { position: relative; min-height: 100%; display: flex; flex-direction: column; padding: 130px var(--pad) 150px; }
-.tabs { display: flex; gap: clamp(18px, 3vw, 44px); font-family: var(--display); font-stretch: 112%; font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
-.tabs a { display: inline-flex; align-items: center; gap: 10px; color: rgba(255,255,255,.4); transition: color .25s; }
-.tabs a:hover, .tabs a.on { color: #fff; }
-.tabs a.on::before { content: ""; width: 6px; height: 6px; background: var(--grad); transform: rotate(45deg); }
-.ch > .tag { margin-top: 14px; }
+/* PARTNERSHIP form */
+.page.split{display:grid;grid-template-columns:1fr minmax(340px,540px);gap:clamp(32px,6vw,96px);align-items:center}
+.split .mega{font-size:clamp(2rem,3.3vw,4.2rem)}
+.split .mega .i1{padding-left:2vw}
+.split .lead{margin-left:0}
+.req{display:flex;flex-direction:column;gap:22px}
+.req .row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.req label{display:flex;flex-direction:column;gap:6px;font-size:.82rem;color:var(--muted)}
+.req input:not([type=checkbox]),.req select,.req textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;color:#fff;font:inherit;font-size:1rem;padding:10px 0;transition:border-color .25s}
+.req input:focus,.req select:focus,.req textarea:focus{border-color:var(--accent-2)}
+.req select option{background:#0e1014;color:#fff}
+.req textarea{resize:vertical;min-height:84px}
+.req .chk{flex-direction:row;align-items:flex-start;gap:12px}
+.req .chk input{margin-top:3px;accent-color:var(--accent)}
+.req .hp{position:absolute;left:-9999px;opacity:0}
+.req .act{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.req .cut{margin-left:0}
+.req #allocNote{font-size:.9rem;color:var(--accent-2);max-width:34ch}
 
-.steps { flex: 1; display: grid; margin-top: clamp(20px, 4vh, 48px); }
-.step { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); grid-template-areas: "t i" "m p"; gap: clamp(20px, 3.5vh, 40px) clamp(24px, 5vw, 80px); align-content: start;
-  visibility: hidden; opacity: 0; transition: opacity .5s, visibility 0s .5s; }
-.step.on { visibility: visible; opacity: 1; transition: opacity .6s .15s, visibility 0s; }
-.step h3 { grid-area: t; font-family: var(--display); font-stretch: 118%; font-weight: 700; text-transform: uppercase; line-height: .95; letter-spacing: -.02em; font-size: clamp(1.9rem, 4.6vw, 5rem);
-  transform: translateY(34px); transition: transform .9s cubic-bezier(.16,1,.3,1); }
-.step h3 span { display: block; }
-.step h3 .i1 { padding-left: 6vw; }
-.step.on h3 { transform: none; transition-delay: .15s; }
-.idx { grid-area: i; justify-self: end; font-family: var(--display); font-stretch: 125%; font-weight: 800; line-height: .8; letter-spacing: -.03em; font-size: clamp(4rem, 12vw, 12rem);
-  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 40px rgba(240,143,200,.22)); }
-.media { grid-area: m; --c: 22px; width: 100%; aspect-ratio: 16 / 10; max-height: 38vh; display: grid; place-items: center;
-  background: radial-gradient(80% 70% at 50% 85%, rgba(240,143,200,.35), transparent), radial-gradient(60% 50% at 15% 15%, rgba(185,164,255,.28), transparent), linear-gradient(160deg, #1c1e27, #0b0c10);
-  background-size: cover; background-position: center;
-  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, var(--c) 100%, 0 calc(100% - var(--c))); }
-.media em { font-style: normal; font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: rgba(255,255,255,.3); border: 1px dashed rgba(255,255,255,.22); padding: 18px 28px; }
-.media.has-img { background: none; clip-path: none; position: relative; isolation: isolate; overflow: visible; }
-/* glow: blurred copy of the photo spills its colours into the page background */
-.media.has-img::before { content: ""; position: absolute; inset: -22% -12%; z-index: -1; background: var(--img) center / cover no-repeat; filter: blur(70px) saturate(1.5); opacity: .6; }
-/* the photo itself, with all four edges feathered away */
-.media.has-img::after { content: ""; position: absolute; inset: 0; background: var(--img) center / cover no-repeat;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-  mask-composite: intersect; }
-.txt { grid-area: p; align-self: end; max-width: 50ch; }
-.txt p { font-family: var(--display); font-weight: 300; font-size: clamp(1.05rem, 1.55vw, 1.6rem); line-height: 1.5; color: rgba(255,255,255,.8); }
-.txt blockquote { margin-top: 22px; padding-left: 18px; border-left: 2px solid var(--accent); border-image: var(--grad) 1; font-family: var(--display); font-weight: 500; font-size: clamp(1.2rem, 1.9vw, 1.9rem); line-height: 1.35; color: #fff; }
-  
-.tl { position: absolute; left: var(--pad); right: var(--pad); bottom: 48px; display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); overflow-x: auto; }
-.tl button { position: relative; padding: 22px 0 0; white-space: nowrap; font-size: .8rem; color: rgba(255,255,255,.45); text-align: left; transition: color .3s; }
-.tl button::before { content: ""; position: absolute; top: 0; left: 0; width: 1px; height: 10px; background: var(--line); transition: height .4s, background .3s; }
-.tl button.on { color: #fff; }
-.tl button.on::before { height: 20px; background: var(--grad); }
+.page.legal{display:block}
+.legal .wrap{max-width:760px}
+.legal .mega{font-size:clamp(2rem,5vw,4.5rem);margin-bottom:34px}
+.legal h3{font-family:var(--display);font-stretch:112%;font-weight:600;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;margin:34px 0 10px}
+.legal p,.legal li{font-size:1rem;line-height:1.6;color:var(--muted)}
+.legal ul{padding-left:1.2em;margin-top:8px}
+.legal a,.req .chk a,.cfoot a,.cfoot button,.cookie a{text-decoration:underline;text-underline-offset:4px}
+.legal .upd{margin-top:36px;font-size:.85rem}
 
-.arr { position: absolute; top: 50%; z-index: 2; width: 48px; height: 96px; display: grid; place-items: center; background: rgba(255,255,255,.04); transition: background .3s; }
-.arr:hover { background: var(--grad); }
-.arr.prev { left: 0; } .arr.next { right: 0; }
-.arr svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 1.5; }
-.arr.prev svg { transform: scaleX(-1); }
+/* CONTACT */
+.page.contact{display:block;padding:0;background:#050507}
+.contact-in{position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:140px var(--pad) 28px}
+.contact-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(80% 60% at 70% 30%,rgba(185,164,255,.32),transparent),radial-gradient(60% 50% at 20% 80%,rgba(240,143,200,.18),transparent),linear-gradient(180deg,#10131a,#050507)}
+.contact-bg img{width:100%;height:100%;object-fit:cover;display:block}
+.contact-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,7,.55),rgba(5,5,7,.1) 40%,rgba(5,5,7,.88))}
+.contact-in>:not(.contact-bg){position:relative;z-index:1}
+.cdata{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:900px}
+.cdata dt{font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.cdata dd{font-size:clamp(1rem,1.5vw,1.3rem);line-height:1.4}
+.cdata a{text-decoration:underline;text-underline-offset:5px}
+.cfoot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}
 
-/* ---------- HYPERCARS: rail (Pagani) + cards (Koenigsegg) + our cut corners ---------- */
-.page.hyper { display: grid; grid-template-columns: auto 1fr; gap: clamp(24px, 5vw, 80px); align-content: center; align-items: center; }
-.hyper-main { min-width: 0; }
-.hyper .mega { font-size: clamp(2rem, 4.6vw, 5rem); margin: 10px 0 34px; }
-.hyper .lead { margin: 30px 0 26px; }
-.hyper .cut { margin-left: 0; }
+/* COOKIES */
+.cookie{position:fixed;left:var(--pad);right:var(--pad);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;padding:18px 24px;background:rgba(10,11,14,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);font-size:.88rem;line-height:1.5;color:var(--muted);animation:ckIn .9s cubic-bezier(.16,1,.3,1)}
+.cookie[hidden],body.menu-open .cookie{display:none}
+.cookie p{max-width:72ch}
+.cookie a{color:#fff}
+.cookie div{display:flex;gap:12px}
+.cookie .cut{padding:11px 22px}
+@keyframes ckIn{from{opacity:0;transform:translateY(24px)}}
 
-.rail { list-style: none; border-left: 1px solid var(--line); }
-.rail button { display: flex; justify-content: space-between; gap: 24px; width: 70px; padding: 26px 0 12px 22px; border-bottom: 1px solid var(--line);
-  font-family: var(--display); font-size: .95rem; color: var(--muted); text-align: left;
-  transition: width .6s cubic-bezier(.77,0,.18,1), color .3s, border-color .3s; }
-.rail span { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; opacity: 0; transition: opacity .4s; }
-.rail .on { width: 230px; color: #fff; border-color: var(--accent); }
-.rail .on span { opacity: 1; }
-
-.fleet { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 2vw, 28px); }
-.car { --c: 22px; position: relative; aspect-ratio: 3 / 4; max-height: 50vh; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 24px 24px 22px; overflow: hidden; cursor: pointer;
-  background: radial-gradient(90% 60% at 50% 78%, rgba(240,143,200,.38), transparent), radial-gradient(70% 50% at 20% 18%, rgba(185,164,255,.28), transparent), linear-gradient(160deg, #1c1e27, #0b0c10);
-  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, var(--c) 100%, 0 calc(100% - var(--c)));
-  filter: brightness(.55); transition: filter .6s, transform .6s cubic-bezier(.16,1,.3,1); }
-.car.on { filter: none; transform: translateY(-8px); }
-.car img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.car > :not(img) { position: relative; }
-.car b { font-family: var(--display); font-stretch: 118%; font-weight: 700; font-size: clamp(1.1rem, 1.8vw, 1.7rem); text-transform: uppercase; }
-.mstat { font-size: .85rem; color: var(--muted); }
-.mstat::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--grad); margin-right: 10px; }
-.car u { display: block; height: 1px; width: 35%; margin-top: 10px; background: #fff; transition: width .7s cubic-bezier(.77,0,.18,1), background .3s; }
-.car.on u { width: 100%; height: 2px; background: var(--grad); }
-
-/* ---------- PARTNERSHIP form ---------- */
-.page.split { display: grid; grid-template-columns: 1fr minmax(340px, 540px); gap: clamp(32px, 6vw, 96px); align-items: center; }
-.split .mega { font-size: clamp(2rem, 3.3vw, 4.2rem); }
-.split .mega .i1 { padding-left: 2vw; }
-.split .lead { margin-left: 0; }
-.req { display: flex; flex-direction: column; gap: 22px; }
-.req .row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-.req label { display: flex; flex-direction: column; gap: 6px; font-size: .82rem; color: var(--muted); }
-.req input:not([type=checkbox]), .req select, .req textarea { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; color: #fff; font: inherit; font-size: 1rem; padding: 10px 0; transition: border-color .25s; }
-.req input:focus, .req select:focus, .req textarea:focus { border-color: var(--accent-2); }
-.req select option { background: #0e1014; color: #fff; }
-.req textarea { resize: vertical; min-height: 84px; }
-.req .chk { flex-direction: row; align-items: flex-start; gap: 12px; }
-.req .chk input { margin-top: 3px; accent-color: var(--accent); }
-.req .hp { position: absolute; left: -9999px; opacity: 0; }
-.req .act { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
-.req .cut { margin-left: 0; }
-.req #allocNote { font-size: .9rem; color: var(--accent-2); max-width: 34ch; }
-
-.page.legal { display: block; }
-.legal .wrap { max-width: 760px; }
-.legal .mega { font-size: clamp(2rem, 5vw, 4.5rem); margin-bottom: 34px; }
-.legal h3 { font-family: var(--display); font-stretch: 112%; font-weight: 600; font-size: 1.05rem; letter-spacing: .04em; text-transform: uppercase; margin: 34px 0 10px; }
-.legal p, .legal li { font-size: 1rem; line-height: 1.6; color: var(--muted); }
-.legal ul { padding-left: 1.2em; margin-top: 8px; }
-.legal a, .req .chk a, .cfoot a { text-decoration: underline; text-underline-offset: 4px; }
-.legal .upd { margin-top: 36px; font-size: .85rem; }
-
-/* ---------- CONTACT ---------- */
-.page.contact { display: block; padding: 0; background: #050507; }
-.contact-in { position: relative; min-height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 140px var(--pad) 28px; }
-.contact-bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(80% 60% at 70% 30%, rgba(185,164,255,.32), transparent), radial-gradient(60% 50% at 20% 80%, rgba(240,143,200,.18), transparent), linear-gradient(180deg, #10131a, #050507); }
-.contact-bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.contact-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,5,7,.55), rgba(5,5,7,.1) 40%, rgba(5,5,7,.88)); }
-.contact-in > :not(.contact-bg) { position: relative; z-index: 1; }
-.cdata { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; max-width: 1100px; }
-.cdata dt { font-size: .8rem; color: var(--muted); margin-bottom: 8px; }
-.cdata dd { font-size: clamp(1rem, 1.5vw, 1.3rem); line-height: 1.4; }
-.cdata a { text-decoration: underline; text-underline-offset: 5px; }
-.cfoot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; }
-
-@media (max-width: 900px) { .split .mega { font-size: clamp(1.5rem, 6.2vw, 4rem); } .page.split { grid-template-columns: 1fr; } .req .row { grid-template-columns: 1fr; } }
-@media (max-width: 768px) {
-  .cdata { grid-template-columns: 1fr; }
-  .page.hyper { grid-template-columns: 1fr; }
-  .rail { display: none; }
-  .fleet { grid-template-columns: 1fr; }
-  .car { aspect-ratio: auto; min-height: 120px; max-height: none; filter: none; }
-  .ch { padding-bottom: 120px; }
-  .step { grid-template-columns: 1fr; grid-template-areas: "i" "t" "m" "p"; }
-  .idx { justify-self: start; font-size: 4rem; }
-  .step h3 .i1 { padding-left: 4vw; }
-  .media { max-height: 24vh; }
-  .arr { display: none; }
-  .mega .i1 { padding-left: 6vw; } .mega .i2 { padding-left: 12vw; }
-  .hero .mega { font-size: 1.6rem; } .hero .mega .i1 { padding-left: 1.4em; }
-  .year { margin-left: 6vw; }
-  .premiere .tag { position: static; margin-bottom: 28px; }
-  .story { flex-direction: column; }
-  .panel { flex: 1; border-left: 0; border-top: 1px solid var(--line); justify-content: center; padding-block: 24px; }
-  .panel:first-child { border-top: 0; }
-  .panel.on { flex: 3; }
-  .panel p { margin-top: 12px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
-}
+@media(max-width:900px){.split .mega{font-size:clamp(1.5rem,6.2vw,4rem)}.page.split{grid-template-columns:1fr}.req .row{grid-template-columns:1fr}}
+@media(max-width:768px){
+.cdata{grid-template-columns:1fr}
+.page .lead,.page .cut{margin-left:6vw}
+.page.hyper{grid-template-columns:1fr}
+.rail{display:none}
+.fleet{grid-template-columns:1fr}
+.car{aspect-ratio:auto;min-height:120px;max-height:none;filter:none}
+article.entry,article.entry:nth-of-type(even){grid-template-columns:1fr;grid-template-areas:"i" "t" "m" "p"}
+article.entry:nth-of-type(even) .idx{justify-self:start}
+.idx{justify-self:start;font-size:4rem}
+.entry h3 .i1{padding-left:4vw}
+.snav{gap:18px}
+.mega .i1{padding-left:6vw}.mega .i2{padding-left:12vw}
+.hero .mega{font-size:1.6rem}.hero .mega .i1{padding-left:1.4em}
+.year{margin-left:6vw}
+.story{flex-direction:column}
+.panel{flex:1;border-left:0;border-top:1px solid var(--line);justify-content:center;padding-block:24px}
+.panel:first-child{border-top:0}
+.panel.on{flex:3}
+.panel p{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}.entry{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -351,7 +292,7 @@ html.page-open { overflow: hidden; }
 <!-- 1 · HERO -->
 <section class="slide hero" id="hero">
   <div class="hero-media">
-    <img src="render logo.png" alt="render logo.png">
+    <img src="render logo.png" alt="Sharafutdinov Aretē">
   </div>
   <div class="hero-in">
     <h1 class="mega">
@@ -397,8 +338,6 @@ html.page-open { overflow: hidden; }
   <div class="year">2028</div>
 </section>
 
-<!-- TAB PAGES: opened from the menu / buttons (hash routing) -->
-
 <!-- HYPERCARS -->
 <section class="page hyper" id="hypercars">
   <ol class="rail" aria-label="Models">
@@ -406,30 +345,15 @@ html.page-open { overflow: hidden; }
     <li><button data-m="1"><i>02</i><span>&nbsp;</span></button></li>
     <li><button data-m="2"><i>03</i><span>&nbsp;</span></button></li>
   </ol>
-
   <div class="hyper-main">
     <p class="tag" data-i18n="nav_hyper">Hypercars</p>
     <h2 class="mega"><span data-i18n="hyper_h">Three models</span></h2>
-
     <div class="fleet">
       <!-- photo: add <img src="model1.jpg" alt=""> as the first line inside any .car -->
-      <article class="car on" data-m="0" tabindex="0">
-        <b>Aretē</b>
-        <span class="mstat">2028</span>
-        <u></u>
-      </article>
-      <article class="car" data-m="1" tabindex="0">
-        <b><span data-i18n="model">Model</span> 02</b>
-        <span class="mstat" data-i18n="hyper_dev">In development</span>
-        <u></u>
-      </article>
-      <article class="car" data-m="2" tabindex="0">
-        <b><span data-i18n="model">Model</span> 03</b>
-        <span class="mstat" data-i18n="hyper_dev">In development</span>
-        <u></u>
-      </article>
+      <article class="car on" data-m="0" tabindex="0"><b>Aretē</b><span class="mstat">2028</span><u></u></article>
+      <article class="car" data-m="1" tabindex="0"><b><span data-i18n="model">Model</span> 02</b><span class="mstat" data-i18n="hyper_dev">In development</span><u></u></article>
+      <article class="car" data-m="2" tabindex="0"><b><span data-i18n="model">Model</span> 03</b><span class="mstat" data-i18n="hyper_dev">In development</span><u></u></article>
     </div>
-
     <p class="lead" data-i18n="hyper_l">Development has begun on three models. More will follow once they are complete.</p>
     <a class="cut" href="#premiere"><span data-i18n="hypercars_c">World Premiere</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
   </div>
@@ -439,7 +363,7 @@ html.page-open { overflow: hidden; }
 <section class="page split" id="allocation">
   <div>
     <h2 class="mega"><span data-i18n="allocation_a">Partnership</span><span class="i1" data-i18n="allocation_b">and Investments</span></h2>
-    <p class="lead" data-i18n="allocation_t">We welcome partners and investors who share our passion for engineering. Tell us about yourself and we will reply personally.</p>
+    <p class="lead" data-i18n="allocation_t">We welcome partners, investors and future owners who share our passion for engineering. Tell us about yourself and we will reply personally.</p>
   </div>
   <form class="req" id="allocForm">
     <div class="row">
@@ -454,6 +378,9 @@ html.page-open { overflow: hidden; }
       <select name="interest">
         <option value="Partnership" data-i18n="o_partner">Partnership</option>
         <option value="Investment" data-i18n="o_invest">Investment</option>
+        <option value="Letter of Intent (LOI)" data-i18n="o_loi">Letter of Intent (LOI)</option>
+        <option value="Reserve a place in the purchase queue" data-i18n="o_queue">Reserve a place in the purchase queue</option>
+        <option value="Press and media" data-i18n="o_press">Press and media</option>
         <option value="Other" data-i18n="o_other">Other</option>
       </select>
     </label>
@@ -467,10 +394,8 @@ html.page-open { overflow: hidden; }
   </form>
 </section>
 
-<!-- HERITAGE CHAPTERS (content is built by JS from the texts below) -->
-<section class="page chapter" id="past"></section>
-<section class="page chapter" id="present"></section>
-<section class="page chapter" id="future"></section>
+<!-- HERITAGE STORY (built by JS): Past, Present and Future in one long scroll -->
+<section class="page story-page" id="story"></section>
 
 <!-- PRIVACY POLICY -->
 <section class="page legal" id="privacy">
@@ -478,7 +403,7 @@ html.page-open { overflow: hidden; }
     <h2 class="mega"><span data-i18n="privacy">Privacy Policy</span></h2>
 
     <h3>Who we are</h3>
-    <p>This website is operated by Sharafutdinov Automotive Inc., Brickell, Miami, FL, USA (“we”, “us”). You can reach us at <a href="mailto:Sharafutdinovauto@gmail.com">Sharafutdinovauto@gmail.com</a>.</p>
+    <p>This website is operated by Sharafutdinov Automotive Inc., Brickell, Miami, FL, USA (“we”, “us”). You can reach us at <a href="mailto:info@sharafutdinov.com">info@sharafutdinov.com</a>.</p>
 
     <h3>What we collect</h3>
     <ul>
@@ -488,6 +413,9 @@ html.page-open { overflow: hidden; }
       <li><b>Fonts:</b> the site loads fonts from Google Fonts, so Google receives your IP address when the page loads.</li>
     </ul>
     <p>We do not use advertising cookies or sell your data.</p>
+
+    <h3>Cookies and local storage</h3>
+    <p>We do not use advertising, analytics or tracking cookies. Your browser’s local storage holds only your language choice and your answer to the cookie notice. You can change that answer at any time via “Cookie settings” in the footer of the Contact page.</p>
 
     <h3>Why we use it</h3>
     <p>We use your details only to answer your request and to discuss a possible partnership or investment. If you are in the EU or UK, our legal basis is your consent (the checkbox on the form) and our legitimate interest in replying to inquiries.</p>
@@ -510,7 +438,7 @@ html.page-open { overflow: hidden; }
     <h3>Changes</h3>
     <p>We may update this policy from time to time. The latest version is always on this page.</p>
 
-    <p class="upd">Last updated: November 4, 2026</p>
+    <p class="upd">Last updated: November 22, 2026</p>
   </div>
 </section>
 
@@ -522,13 +450,21 @@ html.page-open { overflow: hidden; }
     </div>
     <h2 class="mega"><span data-i18n="nav_contact">Contact</span></h2>
     <dl class="cdata">
-      <div><dt data-i18n="c_addr">Address</dt><dd><!-- YOUR ADDRESS --> Brickell, Miami, FL</dd></div>
-      <div><dt data-i18n="c_mail">Email</dt><dd><a href="mailto:Sharafutdinovauto@gmail.com">Sharafutdinovauto@gmail.com</a></dd></div>
-      <div><dt data-i18n="c_phone">Phone</dt><dd><!-- YOUR PHONE -->+1 (000) 000-0000</dd></div>
+      <div><dt data-i18n="c_addr">Address</dt><dd>Brickell, Miami, FL</dd></div>
+      <div><dt data-i18n="c_mail">Email</dt><dd><a href="mailto:info@sharafutdinov.com">info@sharafutdinov.com</a></dd></div>
     </dl>
-    <div class="cfoot"><span data-i18n="rights">© 2026 Sharafutdinov Automotive Inc. All rights reserved.</span><span><a href="#privacy" data-i18n="privacy">Privacy Policy</a> · Miami, FL</span></div>
+    <div class="cfoot"><span data-i18n="rights">© 2026 Sharafutdinov Automotive Inc. All rights reserved.</span><span><a href="#privacy" data-i18n="privacy">Privacy Policy</a> · <button type="button" id="ckSet" data-i18n="cookie_set">Cookie settings</button> · Miami, FL</span></div>
   </div>
 </section>
+
+<!-- COOKIE BANNER -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Cookies" hidden>
+  <p><span data-i18n="cookie_t">We use only essential storage (your language choice) and Google Fonts. No advertising or tracking cookies.</span> <a href="#privacy" data-i18n="privacy">Privacy Policy</a></p>
+  <div>
+    <button class="cut" type="button" id="ckNo"><span data-i18n="cookie_no">Decline</span></button>
+    <button class="cut" type="button" id="ckOk"><span data-i18n="cookie_ok">Accept</span></button>
+  </div>
+</div>
 
 <script>
 /* ---- menu ---- */
@@ -551,14 +487,18 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .55 });
 document.querySelectorAll('.slide').forEach(s => io.observe(s));
 
-/* ---- tab pages (hash routing, Back button works) ---- */
+/* ---- tab pages (hash routing) ---- */
 const pages = [...document.querySelectorAll('.page')];
+const CHAP = ['past', 'present', 'future'];
+let built = false;
 function route() {
-  const id = location.hash.slice(1), p = pages.find(x => x.id === id);
+  const id = location.hash.slice(1), isCh = CHAP.includes(id), p = pages.find(x => x.id === (isCh ? 'story' : id));
   pages.forEach(x => x.classList.toggle('open', x === p));
   document.documentElement.classList.toggle('page-open', !!p);
   body.classList.toggle('page-open', !!p);
-  if (p) links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + (['past', 'present', 'future'].includes(id) ? 'heritage' : id)));
+  body.classList.toggle('story-open', isCh);
+  if (p) links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + (isCh ? 'heritage' : id)));
+  if (isCh && built) goChap(id, false);
 }
 addEventListener('hashchange', route); route();
 addEventListener('keydown', e => {
@@ -570,10 +510,7 @@ addEventListener('keydown', e => {
 /* ---- Past / Present / Future panels ---- */
 const panels = [...document.querySelectorAll('.panel')];
 const open = p => panels.forEach(x => x.classList.toggle('on', x === p));
-panels.forEach(p => {
-  p.addEventListener('mouseenter', () => open(p));
-  p.addEventListener('focus', () => open(p));
-});
+panels.forEach(p => { p.addEventListener('mouseenter', () => open(p)); p.addEventListener('focus', () => open(p)); });
 
 /* ---- Hypercars: rail + cards stay in sync ---- */
 const rail = [...document.querySelectorAll('.rail button')], cars = [...document.querySelectorAll('.car')];
@@ -587,7 +524,6 @@ const coarse = matchMedia('(pointer: coarse)').matches;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const DURATION = reduce ? 0 : 1200;
 let current = 0, locked = false, lastWheel = 0, unlockT = 0, raf = 0;
-
 const ease = t => 1 - Math.pow(1 - t, 5);
 const blocked = () => body.classList.contains('menu-open') || body.classList.contains('page-open');
 
@@ -609,13 +545,9 @@ function goTo(i, force) {
   clearTimeout(unlockT);
   unlockT = setTimeout(() => { locked = false; }, DURATION * .6);
 }
-function syncCurrent() {
-  current = Math.round(scrollY / innerHeight);
-  current = Math.max(0, Math.min(slides.length - 1, current));
-}
+function syncCurrent() { current = Math.max(0, Math.min(slides.length - 1, Math.round(scrollY / innerHeight))); }
 syncCurrent();
 
-/* cinematic depth */
 let ticking = false;
 function depth() {
   ticking = false;
@@ -633,7 +565,6 @@ addEventListener('scroll', () => {
 }, { passive: true });
 depth();
 
-/* mouse wheel / trackpad: one swipe = exactly one screen */
 let acc = 0, fired = false, lastAbs = 0, lastDir = 0;
 addEventListener('wheel', e => {
   if (coarse || blocked() || e.ctrlKey) return;
@@ -648,7 +579,6 @@ addEventListener('wheel', e => {
   goTo(current + (acc > 0 ? 1 : -1));
 }, { passive: false });
 
-/* keyboard */
 addEventListener('keydown', e => {
   if (blocked() || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
   const k = e.key;
@@ -658,7 +588,6 @@ addEventListener('keydown', e => {
   else if (k === 'End') { e.preventDefault(); if (!locked) goTo(slides.length - 1); }
 });
 
-/* links to slides (#hero, #heritage, #premiere) */
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
   const i = slides.findIndex(s => '#' + s.id === a.getAttribute('href'));
@@ -668,11 +597,10 @@ document.addEventListener('click', e => {
   route();
   goTo(i, true);
 });
-
 addEventListener('resize', () => { syncCurrent(); scrollTo(0, slides[current].offsetTop); });
 addEventListener('hashchange', () => { if (!location.hash) setTimeout(syncCurrent, 50); });
 
-/* ---- languages (edit texts here) ---- */
+/* ---- languages ---- */
 const T = {
   en: { nav_home:'Home', nav_heritage:'Heritage', nav_premiere:'World Premiere', nav_contact:'Contact', nav_hyper:'Hypercars',
     h1a:'We keep', h1b:'pure Mechanics', discover:'Discover',
@@ -682,7 +610,7 @@ const T = {
     prem_tag:'Limited series. Built by hand in Miami.', prem1:'World', prem2:'Premiere',
     alloc:'Partnership and Investments', rights:'© 2026 Sharafutdinov Automotive Inc. All rights reserved.',
     hypercars_c:'World Premiere', hyper_h:'Three models', allocation_a:'Partnership', allocation_b:'and Investments',
-    allocation_t:'We welcome partners and investors who share our passion for engineering. Tell us about yourself and we will reply personally.',
+    allocation_t:'We welcome partners, investors and future owners who share our passion for engineering. Tell us about yourself and we will reply personally.',
     open:'Open', model:'Model', hyper_dev:'In development',
     hyper_l:'Development has begun on three models. More will follow once they are complete.',
     f_name:'Full name', f_email:'Email', f_phone:'Phone', f_country:'Country and city', f_model:'I am interested in', f_msg:'Message',
@@ -690,7 +618,8 @@ const T = {
     f_ok:'Thank you. Your request has been sent and we will reply personally.',
     f_mail:'Your email app has opened with your request. Press send to finish.',
     f_err:'Something went wrong. Please try again or write to us directly.',
-    c_addr:'Address', c_mail:'Email', c_phone:'Phone', o_partner:'Partnership', o_invest:'Investment', o_other:'Other', privacy:'Privacy Policy' },
+    c_addr:'Address', c_mail:'Email', o_partner:'Partnership', o_invest:'Investment', o_loi:'Letter of Intent (LOI)', o_queue:'Reserve a place in the purchase queue', o_press:'Press and media', o_other:'Other', privacy:'Privacy Policy',
+    cookie_t:'We use only essential storage (your language choice) and Google Fonts. No advertising or tracking cookies.', cookie_ok:'Accept', cookie_no:'Decline', cookie_set:'Cookie settings' },
   de: { nav_home:'Start', nav_heritage:'Geschichte', nav_premiere:'Weltpremiere', nav_contact:'Kontakt', nav_hyper:'Hypercars',
     h1a:'Wir bewahren', h1b:'reine Mechanik', discover:'Entdecken',
     past:'Vergangenheit', past_t:'Jede große Maschine beginnt als Idee auf Papier.',
@@ -699,7 +628,7 @@ const T = {
     prem_tag:'Limitierte Serie. Handgefertigt in Miami.', prem1:'Welt-', prem2:'premiere',
     alloc:'Partnerschaft und Investitionen', rights:'© 2026 Sharafutdinov Automotive Inc. Alle Rechte vorbehalten.',
     hypercars_c:'Weltpremiere', hyper_h:'Drei Modelle', allocation_a:'Partnerschaft', allocation_b:'und Investitionen',
-    allocation_t:'Wir freuen uns über Partner und Investoren, die unsere Leidenschaft für Ingenieurskunst teilen. Erzählen Sie uns von sich, wir antworten persönlich.',
+    allocation_t:'Wir freuen uns über Partner, Investoren und künftige Besitzer, die unsere Leidenschaft für Ingenieurskunst teilen. Erzählen Sie uns von sich, wir antworten persönlich.',
     open:'Öffnen', model:'Modell', hyper_dev:'In Entwicklung',
     hyper_l:'Die Entwicklung von drei Modellen hat begonnen. Weitere folgen, sobald sie fertig sind.',
     f_name:'Vollständiger Name', f_email:'E-Mail', f_phone:'Telefon', f_country:'Land und Stadt', f_model:'Ich interessiere mich für', f_msg:'Nachricht',
@@ -707,7 +636,8 @@ const T = {
     f_ok:'Vielen Dank. Ihre Anfrage wurde gesendet, wir antworten persönlich.',
     f_mail:'Ihre E-Mail-App wurde mit Ihrer Anfrage geöffnet. Zum Abschluss auf Senden drücken.',
     f_err:'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt.',
-    c_addr:'Adresse', c_mail:'E-Mail', c_phone:'Telefon', o_partner:'Partnerschaft', o_invest:'Investition', o_other:'Sonstiges', privacy:'Datenschutz' },
+    c_addr:'Adresse', c_mail:'E-Mail', o_partner:'Partnerschaft', o_invest:'Investition', o_loi:'Absichtserklärung (LOI)', o_queue:'Platz auf der Kaufliste reservieren', o_press:'Presse und Medien', o_other:'Sonstiges', privacy:'Datenschutz',
+    cookie_t:'Wir verwenden nur notwendige Speicherung (Ihre Sprachauswahl) und Google Fonts. Keine Werbe- oder Tracking-Cookies.', cookie_ok:'Akzeptieren', cookie_no:'Ablehnen', cookie_set:'Cookie-Einstellungen' },
   it: { nav_home:'Home', nav_heritage:'Storia', nav_premiere:'Prima mondiale', nav_contact:'Contatti', nav_hyper:'Hypercar',
     h1a:'Custodiamo', h1b:'la meccanica pura', discover:'Scopri',
     past:'Passato', past_t:'Ogni grande macchina nasce come idea su carta.',
@@ -716,7 +646,7 @@ const T = {
     prem_tag:'Serie limitata. Costruita a mano a Miami.', prem1:'Prima', prem2:'mondiale',
     alloc:'Partnership e investimenti', rights:'© 2026 Sharafutdinov Automotive Inc. Tutti i diritti riservati.',
     hypercars_c:'Prima mondiale', hyper_h:'Tre modelli', allocation_a:'Partnership', allocation_b:'e investimenti',
-    allocation_t:'Accogliamo partner e investitori che condividono la nostra passione per l’ingegneria. Raccontaci di te e risponderemo personalmente.',
+    allocation_t:'Accogliamo partner, investitori e futuri proprietari che condividono la nostra passione per l’ingegneria. Raccontaci di te e risponderemo personalmente.',
     open:'Apri', model:'Modello', hyper_dev:'In sviluppo',
     hyper_l:'È iniziato lo sviluppo di tre modelli. Altri seguiranno al loro completamento.',
     f_name:'Nome completo', f_email:'Email', f_phone:'Telefono', f_country:'Paese e città', f_model:'Sono interessato a', f_msg:'Messaggio',
@@ -724,16 +654,15 @@ const T = {
     f_ok:'Grazie. La tua richiesta è stata inviata e risponderemo personalmente.',
     f_mail:'La tua app di posta si è aperta con la richiesta. Premi invio per completare.',
     f_err:'Qualcosa è andato storto. Riprova o scrivici direttamente.',
-    c_addr:'Indirizzo', c_mail:'Email', c_phone:'Telefono', o_partner:'Partnership', o_invest:'Investimento', o_other:'Altro', privacy:'Informativa sulla privacy' }
+    c_addr:'Indirizzo', c_mail:'Email', o_partner:'Partnership', o_invest:'Investimento', o_loi:'Lettera di intenti (LOI)', o_queue:'Prenota un posto nella lista d’attesa per l’acquisto', o_press:'Stampa e media', o_other:'Altro', privacy:'Informativa sulla privacy',
+    cookie_t:'Utilizziamo solo l’archiviazione essenziale (la tua scelta della lingua) e Google Fonts. Nessun cookie pubblicitario o di tracciamento.', cookie_ok:'Accetta', cookie_no:'Rifiuta', cookie_set:'Impostazioni cookie' }
 };
 
-/* ---- Heritage chapters (English texts; DE/IT fall back to English until translated) ----
-   _l = timeline label, _t = title ("|" starts the indented second line), _p = paragraph, _q = optional highlighted line */
+/* ---- Heritage texts: _l = timeline label, _t = title ("|" = second line), _p = paragraph, _q = highlighted line ---- */
 Object.assign(T.en, {
-  /* PAST: Chapter I — The Triad of Inherited Discipline */
   past_tag:'Chapter I · The Triad of Inherited Discipline',
   past1_l:'Mathematics', past1_t:'The Mathematical|Inheritance',
-  past1_p:'The foundation of the Sharafutdinov brand was not born in a corporate marketing suite. It was forged through three generations of physical discipline, scientific rigor and mechanical practice. From the Ilyas’s grandfather, the brand inherited a fundamental principle: the universe is not chaotic. It is structured by immutable mathematical equations waiting to be uncovered.',
+  past1_p:'The foundation of the Sharafutdinov brand was not born in a corporate marketing suite. It was forged through three generations of physical discipline, scientific rigor and mechanical practice. From Ilyas’s grandfather, the brand inherited a fundamental principle: the universe is not chaotic. It is structured by immutable mathematical equations waiting to be uncovered.',
   past1_q:'Engineering is not the arbitrary creation of shape, but the deliberate alignment of physical matter with the laws of nature.',
   past2_l:'Fluid dynamics', past2_t:'The Lessons|of Water',
   past2_p:'Growing up within a family-owned bottled water enterprise provided an early, intuitive mastery of liquid behavior, laminar movement and structural purity. Water taught a timeless engineering truth.',
@@ -744,7 +673,6 @@ Object.assign(T.en, {
   past4_l:'Workshop', past4_t:'Thirty Years|in the Workshop',
   past4_p:'Complementing this theoretical and aerodynamic foundation is thirty years of family automotive workshop history. Decades spent inside the mechanics of internal combustion engines, structural fatigue and power delivery ensure that every aesthetic concept the brand envisions is anchored in absolute mechanical viability.',
 
-  /* PRESENT: Chapter II — The Evolution of Architecture + Chapter III — The Eurasian Bridge */
   present_tag:'Chapters II & III · Architecture and Identity',
   pres1_l:'The question', pres1_t:'The Question|of Proportion',
   pres1_p:'The path toward the Aretē platform began not with incremental improvements on existing sports cars, but with a fundamental question.',
@@ -762,7 +690,6 @@ Object.assign(T.en, {
   pres6_l:'Authenticity', pres6_t:'A Surname|as Guarantee',
   pres6_p:'To collectors in Dubai, Riyadh and Doha, Sharafutdinov does not present an artificial corporate brand created by investment funds. It presents an authentic engineering legacy: a brand where the founder’s surname is stamped on the monocoque as a personal guarantee of physical excellence.',
 
-  /* FUTURE: Chapter IV — The Aretē Manifesto */
   future_tag:'Chapter IV · The Aretē Manifesto',
   fut1_l:'Aretē', fut1_t:'The Aretē|Manifesto',
   fut1_p:'Derived from the ancient Greek concept of Aretē, the achievement of ultimate potential and moral excellence, the final objective of the platform is a physical artifact that defies modern hybrid complexity. While the industry moves toward heavy battery packs, artificial synthetic sound and digital limiters, Sharafutdinov returns to absolute mechanical purity.',
@@ -775,139 +702,7 @@ Object.assign(T.en, {
   fut5_l:'100 chassis', fut5_t:'100 Numbered|Chassis',
   fut5_p:'A strictly capped production run of 100 numbered chassis, designed not as disposable supercars, but as mathematical heirlooms for the world’s most discerning collectors.'
 });
-
-const CH = {
-  past:    ['past1', 'past2', 'past3', 'past4'],
-  present: ['pres1', 'pres2', 'pres3', 'pres4', 'pres5', 'pres6'],
-  future:  ['fut1', 'fut2', 'fut3', 'fut4', 'fut5']
-};
-const order = ['past', 'present', 'future'];
-const IMG = { past1:'Algebra.jpg', past2:'water.avif', past3:'aviation.webp', pres1:'pres1.jpg' };   
-const ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg>';
-const state = { past: 0, present: 0, future: 0 };
-let jump = null;
-
-order.forEach(c => {
-  document.getElementById(c).innerHTML = `<div class="ch">
-    <nav class="tabs">${order.map(k => `<a href="#${k}" class="${k === c ? 'on' : ''}" data-i18n="${k}"></a>`).join('')}</nav>
-    <p class="tag" data-i18n="${c}_tag"></p>
-    <div class="steps">${CH[c].map((k, i) => `<article class="step${i ? '' : ' on'}">
-      <h3 data-t="${k}_t"></h3>
-      <div class="idx">0${i + 1}</div>
-      <div class="media${IMG[k] ? ' has-img' : ''}"${IMG[k] ? ` style="--img:url('${IMG[k]}')"` : ''}>${IMG[k] ? '' : `<em>${k}</em>`}</div>
-      <div class="txt"><p data-i18n="${k}_p"></p>${T.en[k + '_q'] ? `<blockquote data-i18n="${k}_q"></blockquote>` : ''}</div></article>`).join('')}</div>
-    <button class="arr prev" aria-label="Previous">${ARROW}</button>
-    <button class="arr next" aria-label="Next">${ARROW}</button>
-    <div class="tl">${CH[c].map((k, i) => `<button class="${i ? '' : 'on'}" data-i18n="${k}_l"></button>`).join('')}</div>
-  </div>`;
-  document.querySelectorAll(`#${c} .tl button`).forEach((b, i) => b.addEventListener('click', () => show(c, i)));
-  document.querySelector(`#${c} .prev`).addEventListener('click', () => go(-1));
-  document.querySelector(`#${c} .next`).addEventListener('click', () => go(1));
-});
-
-const cur = () => order.find(k => location.hash === '#' + k);
-function show(c, i) {
-  state[c] = i;
-  const p = document.getElementById(c);
-  p.querySelectorAll('.step').forEach((s, k) => s.classList.toggle('on', k === i));
-  p.querySelectorAll('.tl button').forEach((b, k) => b.classList.toggle('on', k === i));
-}
-function go(d) {
-  const c = cur(); if (!c) return;
-  const i = state[c] + d;
-  if (i >= 0 && i < CH[c].length) return show(c, i);
-  const n = order.indexOf(c) + Math.sign(d);
-  if (n < 0 || n > 2) return;
-  jump = d > 0 ? 0 : CH[order[n]].length - 1;   // next chapter starts at its first step, previous at its last
-  location.hash = '#' + order[n];
-}
-addEventListener('hashchange', () => { const c = cur(); if (c) { show(c, jump ?? 0); jump = null; } });
-addEventListener('keydown', e => { if (!cur()) return; if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1); });
-let tx = 0;
-addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
-addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tx; if (cur() && Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); }, { passive: true });
-
-function setLang(l) {
-  const g = k => T[l][k] ?? T.en[k];   // missing DE/IT texts fall back to English
-  document.documentElement.lang = l;
-  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = g(el.dataset.i18n); });
-  document.querySelectorAll('[data-t]').forEach(el => {
-    const s = g(el.dataset.t).split('|');
-    el.innerHTML = '<span>' + s[0] + '</span>' + (s[1] ? '<span class="i1">' + s[1] + '</span>' : '');
-  });
-  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
-  try { localStorage.setItem('lang', l); } catch (e) {}
-}
-document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
-let saved = 'en'; try { saved = localStorage.getItem('lang') || 'en'; } catch (e) {}
-setLang(T[saved] ? saved : 'en');
-
-/* ---- Partnership form ---- */
-const FORM_ENDPOINT = ''; // paste a Formspree / own backend URL to send silently; empty = opens the visitor's email app
-const MAIL_TO = 'Sharafutdinovauto@gmail.com';
-const form = document.getElementById('allocForm'), note = document.getElementById('allocNote');
-const tr = k => T[document.documentElement.lang][k] ?? T.en[k];
-form.addEventListener('submit', async e => {
-  e.preventDefault();
-  const d = Object.fromEntries(new FormData(form));
-  if (d.company) return; // spam trap
-  const text = ['Name: ' + d.name, 'Email: ' + d.email, 'Phone: ' + (d.phone || '-'), 'Country and city: ' + (d.country || '-'), 'Interested in: ' + d.interest, '', d.message || ''].join('\n');
-  if (FORM_ENDPOINT) {
-    try {
-      const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(d) });
-      if (!r.ok) throw new Error('send failed');
-      form.reset(); note.textContent = tr('f_ok');
-    } catch (err) { note.textContent = tr('f_err'); }
-  } else {
-    location.href = 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent('Partnership and investment inquiry') + '&body=' + encodeURIComponent(text);
-    note.textContent = tr('f_mail');
-  }
-});
-</script>
- <script>
-(() => {
-const MAIL = 'info@sharafutdinov.com', OLD = 'Sharafutdinovauto@gmail.com';
-
-/* ---------- CSS ---------- */
-const st = document.createElement('style');
-st.textContent = `
-/* 2028 больше не обрезается: фон-градиент раньше заканчивался на краю блока */
-.year{display:inline-block;align-self:flex-start;font-size:clamp(5rem,21vw,22rem);padding-right:.08em}
-.premiere .tag{position:static;max-width:none;margin-bottom:3vh}
-/* Hypercars: медленнее и плавнее */
-.car{transition:filter 1.4s cubic-bezier(.4,0,.2,1),transform 1.5s cubic-bezier(.22,1,.36,1)}
-.car u{transition:width 1.5s cubic-bezier(.65,0,.35,1),height .9s,background .9s}
-.car img{transition:transform 2.2s cubic-bezier(.22,1,.36,1)}
-.car.on img{transform:scale(1.06)}
-.rail button{transition:width 1.3s cubic-bezier(.65,0,.35,1),color .9s,border-color .9s}
-.rail span{transition:opacity 1s .25s}
-/* контакты: 2 колонки */
-.cdata{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:768px){.cdata{grid-template-columns:1fr}}
-/* cookies */
-.cookie{position:fixed;left:var(--pad);right:var(--pad);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;padding:18px 24px;background:rgba(10,11,14,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);font-size:.88rem;line-height:1.5;color:var(--muted);animation:ckIn .9s cubic-bezier(.16,1,.3,1)}
-.cookie[hidden],body.menu-open .cookie{display:none}
-.cookie p{max-width:72ch}
-.cookie a,.cfoot button{color:#fff;text-decoration:underline;text-underline-offset:4px}
-.cfoot button{color:inherit}
-.cookie div{display:flex;gap:12px}
-.cookie .cut{padding:11px 22px}
-@keyframes ckIn{from{opacity:0;transform:translateY(24px)}}`;
-document.head.appendChild(st);
-
-/* ---------- Переводы ---------- */
-Object.assign(T.en, {
-  cookie_t:'We use only essential storage (your language choice) and Google Fonts. No advertising or tracking cookies.',
-  cookie_ok:'Accept', cookie_no:'Decline', cookie_set:'Cookie settings',
-  o_loi:'Letter of Intent (LOI)', o_queue:'Reserve a place in the purchase queue', o_press:'Press and media',
-  allocation_t:'We welcome partners, investors and future owners who share our passion for engineering. Tell us about yourself and we will reply personally.'
-});
-T.en.past1_p = T.en.past1_p.replace('From the Ilyas’s', 'From Ilyas’s');
 Object.assign(T.de, {
-  cookie_t:'Wir verwenden nur notwendige Speicherung (Ihre Sprachauswahl) und Google Fonts. Keine Werbe- oder Tracking-Cookies.',
-  cookie_ok:'Akzeptieren', cookie_no:'Ablehnen', cookie_set:'Cookie-Einstellungen',
-  o_loi:'Absichtserklärung (LOI)', o_queue:'Platz auf der Kaufliste reservieren', o_press:'Presse und Medien',
-  allocation_t:'Wir freuen uns über Partner, Investoren und künftige Besitzer, die unsere Leidenschaft für Ingenieurskunst teilen. Erzählen Sie uns von sich, wir antworten persönlich.',
   past_tag:'Kapitel I · Die Triade ererbter Disziplin',
   past1_l:'Mathematik', past1_t:'Das mathematische|Erbe',
   past1_p:'Das Fundament der Marke Sharafutdinov entstand nicht in einer Marketingabteilung. Es wurde über drei Generationen aus körperlicher Disziplin, wissenschaftlicher Strenge und mechanischer Praxis geschmiedet. Von Ilyas’ Großvater erbte die Marke ein grundlegendes Prinzip: Das Universum ist nicht chaotisch. Es wird von unveränderlichen mathematischen Gleichungen geordnet, die darauf warten, entdeckt zu werden.',
@@ -949,10 +744,6 @@ Object.assign(T.de, {
   fut5_p:'Eine streng begrenzte Produktion von 100 nummerierten Chassis, nicht als Wegwerf-Supersportwagen konzipiert, sondern als mathematische Erbstücke für die anspruchsvollsten Sammler der Welt.'
 });
 Object.assign(T.it, {
-  cookie_t:'Utilizziamo solo l’archiviazione essenziale (la tua scelta della lingua) e Google Fonts. Nessun cookie pubblicitario o di tracciamento.',
-  cookie_ok:'Accetta', cookie_no:'Rifiuta', cookie_set:'Impostazioni cookie',
-  o_loi:'Lettera di intenti (LOI)', o_queue:'Prenota un posto nella lista d’attesa per l’acquisto', o_press:'Stampa e media',
-  allocation_t:'Accogliamo partner, investitori e futuri proprietari che condividono la nostra passione per l’ingegneria. Raccontaci di te e risponderemo personalmente.',
   past_tag:'Capitolo I · La triade della disciplina ereditata',
   past1_l:'Matematica', past1_t:'L’eredità|matematica',
   past1_p:'Le fondamenta del marchio Sharafutdinov non sono nate in un ufficio marketing. Sono state forgiate in tre generazioni di disciplina fisica, rigore scientifico e pratica meccanica. Dal nonno di Ilyas il marchio ha ereditato un principio fondamentale: l’universo non è caotico. È strutturato da equazioni matematiche immutabili che aspettano di essere scoperte.',
@@ -994,64 +785,103 @@ Object.assign(T.it, {
   fut5_p:'Una produzione rigorosamente limitata a 100 telai numerati, concepiti non come supercar usa e getta, ma come cimeli matematici per i collezionisti più esigenti al mondo.'
 });
 
-/* ---------- Контакты: без телефона, новая почта ---------- */
-const cd = document.querySelector('.cdata');
-cd.lastElementChild.remove();
-document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
-  if (a.textContent.trim() === OLD) { a.href = 'mailto:' + MAIL; a.textContent = MAIL; }
+const CH = {
+  past:    ['past1', 'past2', 'past3', 'past4'],
+  present: ['pres1', 'pres2', 'pres3', 'pres4', 'pres5', 'pres6'],
+  future:  ['fut1', 'fut2', 'fut3', 'fut4', 'fut5']
+};
+const order = ['past', 'present', 'future'];
+/* Heritage photos: put the file next to index.html. Names pres2, fut1 etc. (jpg or webp) are picked up automatically. */
+const IMG = { past1:'Algebra.jpg', past2:'water.avif', past3:'aviation.webp', pres1:'pres1.jpg' };
+
+/* ---- Heritage story: Past, Present, Future in one scroll ---- */
+const story = document.getElementById('story');
+story.innerHTML = '<div class="sprog"><i></i></div><nav class="snav">' + order.map(k => `<button type="button" data-ch="${k}" data-i18n="${k}"></button>`).join('') + '</nav>' +
+  order.map(c => `<section class="chap" id="ch-${c}">
+    <header class="chead"><p class="tag" data-i18n="${c}_tag"></p><h2 class="mega"><span data-i18n="${c}"></span></h2></header>
+    ${CH[c].map((k, i) => `<article class="entry">
+      <h3 data-t="${k}_t"></h3>
+      <div class="idx">0${i + 1}</div>
+      <div class="media${IMG[k] ? ' has-img' : ''}"${IMG[k] ? ` style="--img:url('${IMG[k]}')"` : ''}>${IMG[k] ? '' : `<em>${k}</em>`}</div>
+      <div class="txt"><p data-i18n="${k}_p"></p>${T.en[k + '_q'] ? `<blockquote data-i18n="${k}_q"></blockquote>` : ''}</div></article>`).join('')}
+  </section>`).join('');
+
+const snavBtns = [...story.querySelectorAll('.snav button')], chaps = order.map(c => document.getElementById('ch-' + c));
+const sbar = story.querySelector('.sprog i');
+function goChap(c, smooth) { story.scrollTo({ top: document.getElementById('ch-' + c).offsetTop - 150, behavior: smooth ? 'smooth' : 'auto' }); }
+snavBtns.forEach(b => b.addEventListener('click', () => goChap(b.dataset.ch, true)));
+const eio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { root: story, threshold: .12 });
+story.querySelectorAll('.entry').forEach(e => eio.observe(e));
+let activeCh = '';
+story.addEventListener('scroll', () => {
+  const y = story.scrollTop + 240; let a = order[0];
+  chaps.forEach((el, i) => { if (el.offsetTop <= y) a = order[i]; });
+  if (a !== activeCh) {
+    activeCh = a; snavBtns.forEach(b => b.classList.toggle('on', b.dataset.ch === a));
+    if (story.classList.contains('open')) history.replaceState(null, '', '#' + a);
+  }
+  const max = story.scrollHeight - story.clientHeight;
+  sbar.style.width = (max > 0 ? story.scrollTop / max * 100 : 0) + '%';
+}, { passive: true });
+/* photos named like the keys (pres2.jpg, fut1.webp ...) appear automatically if the file exists */
+order.forEach(c => CH[c].forEach((k, i) => { if (IMG[k]) return; ['jpg', 'webp'].forEach(x => {
+  const im = new Image();
+  im.onload = () => { const m = story.querySelectorAll('#ch-' + c + ' .entry')[i].querySelector('.media');
+    m.classList.add('has-img'); m.style.setProperty('--img', `url('${k}.${x}')`); m.innerHTML = ''; };
+  im.src = k + '.' + x;
+}); }));
+built = true; route();
+
+function setLang(l) {
+  const g = k => T[l][k] ?? T.en[k];
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = g(el.dataset.i18n); });
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const s = g(el.dataset.t).split('|');
+    el.innerHTML = '<span>' + s[0] + '</span>' + (s[1] ? '<span class="i1">' + s[1] + '</span>' : '');
+  });
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  try { localStorage.setItem('lang', l); } catch (e) {}
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+let saved = 'en'; try { saved = localStorage.getItem('lang') || 'en'; } catch (e) {}
+setLang(T[saved] ? saved : 'en');
+
+/* ---- Partnership form ---- */
+const FORM_ENDPOINT = ''; // paste a Formspree URL to receive requests silently; empty = opens the visitor's email app
+const MAIL_TO = 'info@sharafutdinov.com';
+const form = document.getElementById('allocForm'), note = document.getElementById('allocNote');
+const tr = k => T[document.documentElement.lang][k] ?? T.en[k];
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(form));
+  if (d.company) return; // spam trap
+  const text = ['Name: ' + d.name, 'Email: ' + d.email, 'Phone: ' + (d.phone || '-'), 'Country and city: ' + (d.country || '-'), 'Interested in: ' + d.interest, '', d.message || ''].join('\n');
+  if (FORM_ENDPOINT) {
+    try {
+      const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(d) });
+      if (!r.ok) throw new Error('send failed');
+      form.reset(); note.textContent = tr('f_ok');
+    } catch (err) { note.textContent = tr('f_err'); }
+  } else {
+    location.href = 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent('Sharafutdinov inquiry: ' + d.interest) + '&body=' + encodeURIComponent(text);
+    note.textContent = tr('f_mail');
+  }
 });
 
-/* ---------- Форма: новые пункты + отправка на новую почту ---------- */
-document.querySelector('#allocForm select').innerHTML = [
-  ['Partnership', 'o_partner'], ['Investment', 'o_invest'], ['Letter of Intent (LOI)', 'o_loi'],
-  ['Reserve a place in the purchase queue', 'o_queue'], ['Press and media', 'o_press'], ['Other', 'o_other']
-].map(([v, k]) => `<option value="${v}" data-i18n="${k}"></option>`).join('');
-document.addEventListener('submit', e => {
-  if (e.target !== form || FORM_ENDPOINT) return;
-  e.stopImmediatePropagation(); e.preventDefault();
-  const d = Object.fromEntries(new FormData(form)); if (d.company) return;
-  const text = ['Name: ' + d.name, 'Email: ' + d.email, 'Phone: ' + (d.phone || '-'), 'Country and city: ' + (d.country || '-'), 'Interested in: ' + d.interest, '', d.message || ''].join('\n');
-  location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Sharafutdinov inquiry: ' + d.interest) + '&body=' + encodeURIComponent(text);
-  note.textContent = tr('f_mail');
-}, true);
-
-/* ---------- Privacy: раздел про cookies ---------- */
-const why = [...document.querySelectorAll('#privacy h3')].find(h => h.textContent === 'Why we use it');
-why.insertAdjacentHTML('beforebegin', '<h3>Cookies and local storage</h3><p>We do not use advertising, analytics or tracking cookies. Your browser’s local storage holds only your language choice and your answer to the cookie notice. You can change that answer at any time via “Cookie settings” in the footer of the Contact page.</p>');
-document.querySelector('#privacy .upd').textContent = 'Last updated: November 21, 2026';
-
-/* ---------- Cookie-баннер ---------- */
-document.body.insertAdjacentHTML('beforeend', '<div class="cookie" id="cookie" role="dialog" aria-label="Cookies" hidden><p><span data-i18n="cookie_t"></span> <a href="#privacy" data-i18n="privacy"></a></p><div><button class="cut" type="button" id="ckNo"><span data-i18n="cookie_no"></span></button><button class="cut" type="button" id="ckOk"><span data-i18n="cookie_ok"></span></button></div></div>');
-document.querySelector('.cfoot span:last-child a').insertAdjacentHTML('afterend', ' · <button type="button" id="ckSet" data-i18n="cookie_set"></button>');
-const ck = document.getElementById('cookie'), KEY = 'cookie-consent';
-const read = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
-const choose = v => {
-  try { localStorage.setItem(KEY, v); } catch (e) {}
-  ck.hidden = true; window.cookieConsent = v;   // 'all' | 'essential' — сюда можно привязать аналитику
+/* ---- Cookie notice ---- */
+const ck = document.getElementById('cookie'), CK = 'cookie-consent';
+const ckRead = () => { try { return localStorage.getItem(CK); } catch (e) { return null; } };
+const ckChoose = v => {
+  try { localStorage.setItem(CK, v); } catch (e) {}
+  ck.hidden = true; window.cookieConsent = v;   // 'all' | 'essential' — hook analytics here if you add it later
   dispatchEvent(new CustomEvent('consentchange', { detail: v }));
 };
-window.cookieConsent = read();
-if (!read()) setTimeout(() => { ck.hidden = false; }, 700);
-document.getElementById('ckOk').onclick = () => choose('all');
-document.getElementById('ckNo').onclick = () => choose('essential');
+window.cookieConsent = ckRead();
+if (!ckRead()) setTimeout(() => { ck.hidden = false; }, 700);
+document.getElementById('ckOk').onclick = () => ckChoose('all');
+document.getElementById('ckNo').onclick = () => ckChoose('essential');
 document.getElementById('ckSet').onclick = () => { ck.hidden = false; };
-
-/* ---------- Heritage: картинки подхватываются сами ---------- */
-order.forEach(c => CH[c].forEach((k, i) => {
-  if (IMG[k]) return;
-  ['jpg', 'webp'].forEach(x => {
-    const im = new Image();
-    im.onload = () => {
-      const m = document.querySelectorAll('#' + c + ' .step')[i].querySelector('.media');
-      m.classList.add('has-img'); m.style.setProperty('--img', `url('${k}.${x}')`); m.innerHTML = '';
-    };
-    im.src = k + '.' + x;
-  });
-}));
-document.querySelector('.hero-media img').alt = 'Sharafutdinov Aretē';
-
-setLang(document.documentElement.lang);
-})();
 </script>
 </body>
 </html>
