@@ -139,20 +139,15 @@ body.story-open .site-header{background:linear-gradient(180deg,rgba(8,9,11,.96),
 .chap{position:relative;padding:0 var(--pad) clamp(60px,12vh,140px)}
 .chead{padding:clamp(70px,14vh,150px) 0 clamp(10px,3vh,30px)}
 .chead .mega{font-size:clamp(3.5rem,13vw,13rem);margin-top:18px}
-.entry{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"t i" "m p";gap:clamp(20px,3.5vh,40px) clamp(24px,5vw,80px);padding:clamp(48px,9vh,110px) 0;border-top:1px solid var(--line);opacity:0;transform:translateY(46px);transition:opacity 1s,transform 1.1s cubic-bezier(.16,1,.3,1)}
+.entry{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"t i" "p .";gap:clamp(20px,3.5vh,40px) clamp(24px,5vw,80px);padding:clamp(48px,9vh,110px) 0;border-top:1px solid var(--line);opacity:0;transform:translateY(46px);transition:opacity 1s,transform 1.1s cubic-bezier(.16,1,.3,1)}
 .entry.in{opacity:1;transform:none}
-article.entry:nth-of-type(even){grid-template-areas:"i t" "p m"}
+article.entry:nth-of-type(even){grid-template-areas:"i t" ". p"}
 article.entry:nth-of-type(even) .idx{justify-self:start}
 .entry h3{grid-area:t;font-family:var(--display);font-stretch:118%;font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:-.02em;font-size:clamp(1.9rem,4.6vw,5rem)}
 .entry h3 span{display:block}
 .entry h3 .i1{padding-left:6vw}
 .idx{grid-area:i;justify-self:end;font-family:var(--display);font-stretch:125%;font-weight:800;line-height:.8;letter-spacing:-.03em;font-size:clamp(4rem,12vw,12rem);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(240,143,200,.22))}
-.media{grid-area:m;--c:22px;width:100%;aspect-ratio:16/10;display:grid;place-items:center;background:radial-gradient(80% 70% at 50% 85%,rgba(240,143,200,.35),transparent),radial-gradient(60% 50% at 15% 15%,rgba(185,164,255,.28),transparent),linear-gradient(160deg,#1c1e27,#0b0c10);clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)))}
-.media em{font-style:normal;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.3);border:1px dashed rgba(255,255,255,.22);padding:18px 28px}
-.media.has-img{background:none;clip-path:none;position:relative;isolation:isolate;overflow:visible}
-.media.has-img::before{content:"";position:absolute;inset:-22% -12%;z-index:-1;background:var(--img) center/cover no-repeat;filter:blur(70px) saturate(1.5);opacity:.6}
-.media.has-img::after{content:"";position:absolute;inset:0;background:var(--img) center/cover no-repeat;-webkit-mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent),linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent),linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);mask-composite:intersect}
-.txt{grid-area:p;align-self:center;max-width:50ch}
+.txt{grid-area:p;align-self:start;max-width:62ch}
 .txt p{font-family:var(--display);font-weight:300;font-size:clamp(1.05rem,1.55vw,1.6rem);line-height:1.5;color:rgba(255,255,255,.8)}
 .txt blockquote{margin-top:22px;padding-left:18px;border-left:2px solid var(--accent);border-image:var(--grad) 1;font-family:var(--display);font-weight:500;font-size:clamp(1.2rem,1.9vw,1.9rem);line-height:1.35;color:#fff}
 
@@ -172,7 +167,8 @@ article.entry:nth-of-type(even) .idx{justify-self:start}
 .car.on{filter:none;transform:translateY(-8px)}
 .car img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 2.2s cubic-bezier(.22,1,.36,1)}
 .car.on img{transform:scale(1.06)}
-.car>:not(img){position:relative}
+.car::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 45%,rgba(8,9,11,.8));pointer-events:none}
+.car>:not(img){position:relative;z-index:2}
 .car b{font-family:var(--display);font-stretch:118%;font-weight:700;font-size:clamp(1.1rem,1.8vw,1.7rem);text-transform:uppercase}
 .mstat{font-size:.85rem;color:var(--muted)}
 .mstat::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--grad);margin-right:10px}
@@ -237,7 +233,7 @@ article.entry:nth-of-type(even) .idx{justify-self:start}
 .rail{display:none}
 .fleet{grid-template-columns:1fr}
 .car{aspect-ratio:auto;min-height:120px;max-height:none;filter:none}
-article.entry,article.entry:nth-of-type(even){grid-template-columns:1fr;grid-template-areas:"i" "t" "m" "p"}
+article.entry,article.entry:nth-of-type(even){grid-template-columns:1fr;grid-template-areas:"i" "t" "p"}
 article.entry:nth-of-type(even) .idx{justify-self:start}
 .idx{justify-self:start;font-size:4rem}
 .entry h3 .i1{padding-left:4vw}
@@ -351,8 +347,8 @@ article.entry:nth-of-type(even) .idx{justify-self:start}
     <div class="fleet">
       <!-- photo: add <img src="model1.jpg" alt=""> as the first line inside any .car -->
       <article class="car on" data-m="0" tabindex="0"><b>Aretē</b><span class="mstat">2028</span><u></u></article>
-      <article class="car" data-m="1" tabindex="0"><b><span data-i18n="model">Model</span> 02</b><span class="mstat" data-i18n="hyper_dev">In development</span><u></u></article><img src="shh.png" alt="">
-      <article class="car" data-m="2" tabindex="0"><b><span data-i18n="model">Model</span> 03</b><span class="mstat" data-i18n="hyper_dev">In development</span><u></u></article><img src="shh.png" alt="">
+      <article class="car" data-m="1" tabindex="0"><img src="shh.png" alt=""><b><span data-i18n="model">Model</span> 02</b><span class="mstat" data-i18n="hyper_dev">In development</span><u></u></article>
+      <article class="car" data-m="2" tabindex="0"><img src="shh.png" alt=""><b><span data-i18n="model">Model</span> 03</b><span class="mstat" data-i18n="hyper_dev">In development</span><u></u></article>
     </div>
     <p class="lead" data-i18n="hyper_l">Development has begun on three models. More will follow once they are complete.</p>
     <a class="cut" href="#premiere"><span data-i18n="hypercars_c">World Premiere</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
@@ -791,8 +787,6 @@ const CH = {
   future:  ['fut1', 'fut2', 'fut3', 'fut4', 'fut5']
 };
 const order = ['past', 'present', 'future'];
-/* Heritage photos: put the file next to index.html. Names pres2, fut1 etc. (jpg or webp) are picked up automatically. */
-const IMG = { past1:'Algebra.jpg', past2:'water.avif', past3:'aviation.webp', pres1:'pres1.jpg' };
 
 /* ---- Heritage story: Past, Present, Future in one scroll ---- */
 const story = document.getElementById('story');
@@ -802,7 +796,6 @@ story.innerHTML = '<div class="sprog"><i></i></div><nav class="snav">' + order.m
     ${CH[c].map((k, i) => `<article class="entry">
       <h3 data-t="${k}_t"></h3>
       <div class="idx">0${i + 1}</div>
-      <div class="media${IMG[k] ? ' has-img' : ''}"${IMG[k] ? ` style="--img:url('${IMG[k]}')"` : ''}>${IMG[k] ? '' : `<em>${k}</em>`}</div>
       <div class="txt"><p data-i18n="${k}_p"></p>${T.en[k + '_q'] ? `<blockquote data-i18n="${k}_q"></blockquote>` : ''}</div></article>`).join('')}
   </section>`).join('');
 
@@ -823,13 +816,6 @@ story.addEventListener('scroll', () => {
   const max = story.scrollHeight - story.clientHeight;
   sbar.style.width = (max > 0 ? story.scrollTop / max * 100 : 0) + '%';
 }, { passive: true });
-/* photos named like the keys (pres2.jpg, fut1.webp ...) appear automatically if the file exists */
-order.forEach(c => CH[c].forEach((k, i) => { if (IMG[k]) return; ['jpg', 'webp'].forEach(x => {
-  const im = new Image();
-  im.onload = () => { const m = story.querySelectorAll('#ch-' + c + ' .entry')[i].querySelector('.media');
-    m.classList.add('has-img'); m.style.setProperty('--img', `url('${k}.${x}')`); m.innerHTML = ''; };
-  im.src = k + '.' + x;
-}); }));
 built = true; route();
 
 function setLang(l) {
