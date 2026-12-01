@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sharafutdinov Automotive</title>
-<meta name="description" content="Sharafutdinov Automotive — limited-series bespoke hypercars.">
+<meta name="description" content="Hand-built hypercars in limited series, made in Miami. Pure mechanics, outstanding aerodynamics, 100 numbered chassis. World premiere 2028.">
+<link rel="canonical" href="https://www.sharafutdinov.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sharafutdinov Automotive">
+<meta property="og:title" content="Sharafutdinov Automotive">
+<meta property="og:description" content="Hand-built hypercars in limited series, made in Miami. Pure mechanics, outstanding aerodynamics, 100 numbered chassis. World premiere 2028.">
+<meta property="og:url" content="https://www.sharafutdinov.com/">
+<meta property="og:image" content="https://www.sharafutdinov.com/render%20logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Sharafutdinov Automotive","alternateName":"Sharafutdinov","url":"https://www.sharafutdinov.com/"},{"@type":"Organization","name":"Sharafutdinov Automotive Inc.","url":"https://www.sharafutdinov.com/","logo":"https://www.sharafutdinov.com/favicon.png","email":"info@sharafutdinov.com","address":{"@type":"PostalAddress","addressLocality":"Miami","addressRegion":"FL","addressCountry":"US"}}]}</script>
 <meta name="robots" content="index, follow">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon-2.png">
@@ -288,7 +297,7 @@ article.entry:nth-of-type(even) .idx{justify-self:start}
 <!-- 1 · HERO -->
 <section class="slide hero" id="hero">
   <div class="hero-media">
-    <img src="render logo.png" alt="Sharafutdinov Aretē">
+    <img src="render logo.png" alt="Sharafutdinov Automotive hypercar">
   </div>
   <div class="hero-in">
     <h1 class="mega">
@@ -337,7 +346,7 @@ article.entry:nth-of-type(even) .idx{justify-self:start}
 <!-- HYPERCARS -->
 <section class="page hyper" id="hypercars">
   <ol class="rail" aria-label="Models">
-    <li><button class="on" data-m="0"><i>01</i><span>Aretē</span></button></li>
+    <li><button class="on" data-m="0"><i>01</i><span>&nbsp;</span></button></li>
     <li><button data-m="1"><i>02</i><span>&nbsp;</span></button></li>
     <li><button data-m="2"><i>03</i><span>&nbsp;</span></button></li>
   </ol>
@@ -346,7 +355,7 @@ article.entry:nth-of-type(even) .idx{justify-self:start}
     <h2 class="mega"><span data-i18n="hyper_h">Three models</span></h2>
     <div class="fleet">
       <!-- photo: add <img src="model1.jpg" alt=""> as the first line inside any .car -->
-      <article class="car on" data-m="0" tabindex="0"><b>Aretē</b><span class="mstat">2028</span><u></u></article>
+      <article class="car on" data-m="0" tabindex="0"><b><span data-i18n="model">Model</span> 01</b><span class="mstat">2028</span><u></u></article>
       <article class="car" data-m="1" tabindex="0"><img src="shh.png" alt=""><b><span data-i18n="model">Model</span> 02</b><span class="mstat" data-i18n="hyper_dev">In development</span><u></u></article>
       <article class="car" data-m="2" tabindex="0"><img src="shh.png" alt=""><b><span data-i18n="model">Model</span> 03</b><span class="mstat" data-i18n="hyper_dev">In development</span><u></u></article>
     </div>
@@ -391,10 +400,10 @@ article.entry:nth-of-type(even) .idx{justify-self:start}
 </section>
 
 <!-- HERITAGE STORY (built by JS): Past, Present and Future in one long scroll -->
-<section class="page story-page" id="story"></section>
+<section class="page story-page" id="story" data-nosnippet></section>
 
 <!-- PRIVACY POLICY -->
-<section class="page legal" id="privacy">
+<section class="page legal" id="privacy" data-nosnippet>
   <div class="wrap">
     <h2 class="mega"><span data-i18n="privacy">Privacy Policy</span></h2>
 
@@ -671,14 +680,13 @@ Object.assign(T.en, {
 
   present_tag:'Chapters II & III · Architecture and Identity',
   pres1_l:'The question', pres1_t:'The Question|of Proportion',
-  pres1_p:'The path toward the Aretē platform began not with incremental improvements on existing sports cars, but with a fundamental question.',
+  pres1_p:'The path toward our first platform began not with incremental improvements on existing sports cars, but with a fundamental question.',
   pres1_q:'Why have modern hypercars compromised their proportion out of fear of aerodynamic drag?',
   pres2_l:'5.55 m', pres2_t:'A Monumental|Beginning',
   pres2_p:'The first design explorations pushed the boundaries of automotive scale, starting from a monumental profile 5.55 meters long and 2.22 meters wide. Certain air channels and canopy silhouettes were conceived in dreams: subconscious flashes of fluid flow around a central teardrop structure. But in the Sharafutdinov methodology, romance is always subjected to cold computational physics.',
   pres2_q:'5.55 m × 2.22 m',
   pres3_l:'CFD', pres3_t:'Shaped|by Computation',
-  pres3_p:'Through relentless Computational Fluid Dynamics iterations, the concept underwent aggressive optimization. Every excess millimeter of frontal surface was shaved off, consolidating the package into a surgical 1.80 m² frontal area. The result is the signature teardrop canopy: a 135 cm base windshield that tapers aggressively to minimize upper-hemisphere turbulent wake. It delivers high-speed stability at 500 km/h without drag-inducing active wings or heavy electronic assistance.',
-  pres3_q:'1.80 m² frontal area · 135 cm windshield',
+  pres3_p:'Through relentless Computational Fluid Dynamics iterations, the concept underwent aggressive optimization. Every surface was refined to reduce drag and keep the airflow clean. The result is the signature teardrop canopy, shaped to minimize turbulent wake and deliver outstanding aerodynamic efficiency. High-speed stability comes from the shape itself, without drag-inducing active wings or heavy electronic assistance.',
   pres4_l:'Tatarstan', pres4_t:'The Eurasian|Bridge',
   pres4_p:'The Sharafutdinov identity occupies a unique position in global hyper-engineering. Rooted in Tatarstan, historically recognized as the Eurasian center of Islamic culture and academic science, the brand serves as a strategic cultural bridge.',
   pres5_l:'The name', pres5_t:'A Name|with Meaning',
@@ -686,9 +694,9 @@ Object.assign(T.en, {
   pres6_l:'Authenticity', pres6_t:'A Surname|as Guarantee',
   pres6_p:'To collectors in Dubai, Riyadh and Doha, Sharafutdinov does not present an artificial corporate brand created by investment funds. It presents an authentic engineering legacy: a brand where the founder’s surname is stamped on the monocoque as a personal guarantee of physical excellence.',
 
-  future_tag:'Chapter IV · The Aretē Manifesto',
-  fut1_l:'Aretē', fut1_t:'The Aretē|Manifesto',
-  fut1_p:'Derived from the ancient Greek concept of Aretē, the achievement of ultimate potential and moral excellence, the final objective of the platform is a physical artifact that defies modern hybrid complexity. While the industry moves toward heavy battery packs, artificial synthetic sound and digital limiters, Sharafutdinov returns to absolute mechanical purity.',
+  future_tag:'Chapter IV · The Manifesto',
+  fut1_l:'Manifesto', fut1_t:'The|Manifesto',
+  fut1_p:'Rooted in the ancient Greek ideal of excellence, the achievement of ultimate potential and moral virtue, the final objective of the platform is a physical artifact that defies modern hybrid complexity. While the industry moves toward heavy battery packs, artificial synthetic sound and digital limiters, Sharafutdinov returns to absolute mechanical purity.',
   fut2_l:'Mass', fut2_t:'Mass Optimization|Architecture',
   fut2_p:'Prioritizing absolute structural efficiency and carbon-composite integration to achieve class-leading power-to-weight ratios, without sacrificing mechanical reliability or engine durability.',
   fut3_l:'Powertrain', fut3_t:'Powertrain|Sovereignty',
@@ -713,23 +721,22 @@ Object.assign(T.de, {
   past4_p:'Ergänzt wird dieses theoretische und aerodynamische Fundament durch dreißig Jahre Geschichte einer familiären Autowerkstatt. Jahrzehnte im Inneren von Verbrennungsmotoren, Materialermüdung und Kraftübertragung stellen sicher, dass jedes ästhetische Konzept der Marke in absoluter mechanischer Machbarkeit verankert ist.',
   present_tag:'Kapitel II & III · Architektur und Identität',
   pres1_l:'Die Frage', pres1_t:'Die Frage|der Proportion',
-  pres1_p:'Der Weg zur Plattform Aretē begann nicht mit schrittweisen Verbesserungen bestehender Sportwagen, sondern mit einer grundlegenden Frage.',
+  pres1_p:'Der Weg zu unserer ersten Plattform begann nicht mit schrittweisen Verbesserungen bestehender Sportwagen, sondern mit einer grundlegenden Frage.',
   pres1_q:'Warum haben moderne Hypercars ihre Proportionen aus Angst vor dem Luftwiderstand verwässert?',
   pres2_l:'5,55 m', pres2_t:'Ein monumentaler|Anfang',
   pres2_p:'Die ersten Designstudien sprengten die Grenzen automobiler Dimensionen, ausgehend von einem monumentalen Profil von 5,55 Metern Länge und 2,22 Metern Breite. Bestimmte Luftkanäle und Kanzelsilhouetten entstanden in Träumen: unbewusste Eindrücke von Strömung um eine zentrale Tropfenform. Doch in der Methodik von Sharafutdinov wird Romantik stets kalter numerischer Physik unterworfen.',
   pres2_q:'5,55 m × 2,22 m',
   pres3_l:'CFD', pres3_t:'Geformt|durch Berechnung',
-  pres3_p:'In unzähligen Iterationen der numerischen Strömungssimulation (CFD) wurde das Konzept konsequent optimiert. Jeder überschüssige Millimeter der Frontfläche wurde entfernt, bis das Paket auf eine chirurgische Stirnfläche von 1,80 m² verdichtet war. Das Ergebnis ist die charakteristische Tropfenkanzel: eine 135 cm breite Windschutzscheibe an der Basis, die sich stark verjüngt, um den turbulenten Nachlauf der oberen Hemisphäre zu minimieren. Sie sorgt für Stabilität bei 500 km/h, ohne widerstandserzeugende aktive Flügel oder aufwendige Elektronik.',
-  pres3_q:'1,80 m² Stirnfläche · 135 cm Windschutzscheibe',
+  pres3_p:'In unzähligen Iterationen der numerischen Strömungssimulation (CFD) wurde das Konzept konsequent optimiert. Jede Fläche wurde verfeinert, um den Luftwiderstand zu senken und die Strömung sauber zu halten. Das Ergebnis ist die charakteristische Tropfenkanzel, geformt für minimale turbulente Nachlaufströmung und herausragende aerodynamische Effizienz. Die Stabilität bei hoher Geschwindigkeit entsteht durch die Form selbst, ohne widerstandserzeugende aktive Flügel oder aufwendige Elektronik.',
   pres4_l:'Tatarstan', pres4_t:'Die eurasische|Brücke',
   pres4_p:'Die Identität von Sharafutdinov nimmt eine einzigartige Stellung im globalen Hyper-Engineering ein. Verwurzelt in Tatarstan, historisch als eurasisches Zentrum islamischer Kultur und akademischer Wissenschaft anerkannt, dient die Marke als strategische kulturelle Brücke.',
   pres5_l:'Der Name', pres5_t:'Ein Name|mit Bedeutung',
   pres5_p:'Der Name Sharafutdinov steht für eine Synthese traditioneller Werte: Ehre, strukturelle Integrität und Zielstrebigkeit (teleologischer Optimismus). Er verbindet das strenge mathematische Erbe Eurasiens mit den exklusiven Hyper-Luxus-Ansprüchen der Märkte des Golf-Kooperationsrats (GCC).',
   pres6_l:'Authentizität', pres6_t:'Ein Familienname|als Garantie',
   pres6_p:'Für Sammler in Dubai, Riad und Doha ist Sharafutdinov keine künstliche Marke von Investmentfonds. Es ist ein authentisches Ingenieurerbe: eine Marke, bei der der Familienname des Gründers als persönliche Garantie für physische Exzellenz in das Monocoque geprägt ist.',
-  future_tag:'Kapitel IV · Das Aretē-Manifest',
-  fut1_l:'Aretē', fut1_t:'Das Aretē-|Manifest',
-  fut1_p:'Abgeleitet vom altgriechischen Begriff Aretē, dem Erreichen des höchsten Potenzials und moralischer Vortrefflichkeit, ist das Endziel der Plattform ein physisches Artefakt, das der modernen Hybridkomplexität trotzt. Während die Branche auf schwere Batteriepakete, künstlichen Klang und digitale Begrenzer setzt, kehrt Sharafutdinov zu absoluter mechanischer Reinheit zurück.',
+  future_tag:'Kapitel IV · Das Manifest',
+  fut1_l:'Manifest', fut1_t:'Das|Manifest',
+  fut1_p:'Verwurzelt im altgriechischen Ideal der Vortrefflichkeit, dem Erreichen des höchsten Potenzials und moralischer Tugend, ist das Endziel der Plattform ein physisches Artefakt, das der modernen Hybridkomplexität trotzt. Während die Branche auf schwere Batteriepakete, künstlichen Klang und digitale Begrenzer setzt, kehrt Sharafutdinov zu absoluter mechanischer Reinheit zurück.',
   fut2_l:'Masse', fut2_t:'Architektur der|Massenoptimierung',
   fut2_p:'Absolute strukturelle Effizienz und Kohlefaser-Verbundbauweise für klassenbeste Leistungsgewichte, ohne Abstriche bei mechanischer Zuverlässigkeit und Motorhaltbarkeit.',
   fut3_l:'Antrieb', fut3_t:'Souveränität|des Antriebs',
@@ -754,23 +761,22 @@ Object.assign(T.it, {
   past4_p:'A completare queste basi teoriche e aerodinamiche ci sono trent’anni di storia di un’officina automobilistica di famiglia. Decenni trascorsi nella meccanica dei motori a combustione interna, nella fatica strutturale e nella trasmissione della potenza garantiscono che ogni concetto estetico del marchio sia ancorato a una fattibilità meccanica assoluta.',
   present_tag:'Capitoli II e III · Architettura e identità',
   pres1_l:'La domanda', pres1_t:'La domanda|sulle proporzioni',
-  pres1_p:'Il percorso verso la piattaforma Aretē non è iniziato con miglioramenti incrementali delle sportive esistenti, ma con una domanda fondamentale.',
+  pres1_p:'Il percorso verso la nostra prima piattaforma non è iniziato con miglioramenti incrementali delle sportive esistenti, ma con una domanda fondamentale.',
   pres1_q:'Perché le hypercar moderne hanno compromesso le proprie proporzioni per paura della resistenza aerodinamica?',
   pres2_l:'5,55 m', pres2_t:'Un inizio|monumentale',
   pres2_p:'I primi studi di design hanno spinto al limite la scala automobilistica, partendo da un profilo monumentale lungo 5,55 metri e largo 2,22 metri. Alcuni canali d’aria e sagome della cupola sono nati nei sogni: lampi subconsci di flusso attorno a una struttura centrale a goccia. Ma nella metodologia Sharafutdinov il romanticismo è sempre sottoposto alla fredda fisica computazionale.',
   pres2_q:'5,55 m × 2,22 m',
   pres3_l:'CFD', pres3_t:'Plasmata|dal calcolo',
-  pres3_p:'Attraverso instancabili iterazioni di fluidodinamica computazionale (CFD), il concept è stato ottimizzato con decisione. Ogni millimetro superfluo di superficie frontale è stato eliminato, riducendo il pacchetto a un’area frontale chirurgica di 1,80 m². Il risultato è la caratteristica cupola a goccia: un parabrezza di 135 cm alla base che si restringe in modo deciso per minimizzare la scia turbolenta dell’emisfero superiore. Garantisce stabilità a 500 km/h senza ali attive che generano resistenza né pesanti assistenze elettroniche.',
-  pres3_q:'1,80 m² di area frontale · parabrezza da 135 cm',
+  pres3_p:'Attraverso instancabili iterazioni di fluidodinamica computazionale (CFD), il concept è stato ottimizzato con decisione. Ogni superficie è stata affinata per ridurre la resistenza e mantenere il flusso d’aria pulito. Il risultato è la caratteristica cupola a goccia, modellata per minimizzare la scia turbolenta e offrire un’efficienza aerodinamica eccezionale. La stabilità alle alte velocità nasce dalla forma stessa, senza ali attive che generano resistenza né pesanti assistenze elettroniche.',
   pres4_l:'Tatarstan', pres4_t:'Il ponte|eurasiatico',
   pres4_p:'L’identità Sharafutdinov occupa una posizione unica nell’iper-ingegneria globale. Radicato in Tatarstan, storicamente riconosciuto come centro eurasiatico della cultura islamica e della scienza accademica, il marchio funge da ponte culturale strategico.',
   pres5_l:'Il nome', pres5_t:'Un nome|con un significato',
   pres5_p:'Il nome Sharafutdinov rappresenta una sintesi di valori tradizionali: onore, integrità strutturale e scopo (ottimismo teleologico). Collega il rigoroso patrimonio matematico dell’Eurasia con le esigenze di iper-lusso esclusivo dei mercati del Consiglio di cooperazione del Golfo (GCC).',
   pres6_l:'Autenticità', pres6_t:'Un cognome|come garanzia',
   pres6_p:'Per i collezionisti di Dubai, Riyadh e Doha, Sharafutdinov non è un marchio aziendale artificiale creato da fondi di investimento. È un’autentica eredità ingegneristica: un marchio in cui il cognome del fondatore è impresso sulla monoscocca come garanzia personale di eccellenza fisica.',
-  future_tag:'Capitolo IV · Il manifesto Aretē',
-  fut1_l:'Aretē', fut1_t:'Il manifesto|Aretē',
-  fut1_p:'Derivato dall’antico concetto greco di Aretē, il raggiungimento del massimo potenziale e dell’eccellenza morale, l’obiettivo finale della piattaforma è un manufatto fisico che sfida la complessità ibrida moderna. Mentre il settore si orienta verso pesanti pacchi batterie, suoni sintetici artificiali e limitatori digitali, Sharafutdinov torna alla purezza meccanica assoluta.',
+  future_tag:'Capitolo IV · Il manifesto',
+  fut1_l:'Manifesto', fut1_t:'Il|manifesto',
+  fut1_p:'Radicato nell’antico ideale greco di eccellenza, il raggiungimento del massimo potenziale e della virtù morale, l’obiettivo finale della piattaforma è un manufatto fisico che sfida la complessità ibrida moderna. Mentre il settore si orienta verso pesanti pacchi batterie, suoni sintetici artificiali e limitatori digitali, Sharafutdinov torna alla purezza meccanica assoluta.',
   fut2_l:'Massa', fut2_t:'Architettura di|ottimizzazione della massa',
   fut2_p:'Efficienza strutturale assoluta e integrazione di compositi in carbonio per rapporti peso-potenza al vertice della categoria, senza sacrificare l’affidabilità meccanica e la durata del motore.',
   fut3_l:'Propulsore', fut3_t:'Sovranità|del propulsore',
